@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UCSP · Planeamiento Estratégico · 12 láminas</title>
+<title>UCSP · Planeamiento Estratégico · Grupo 7</title>
 <style>
 :root{
     --paper:#F7F3ED; --paper-deep:#EDE6DA; --ink:#2B2118; --ink-soft:#4A3F35;
@@ -16,9 +16,10 @@
     --ease-out:cubic-bezier(0.16,1,0.3,1);
 }
 *{margin:0;padding:0;box-sizing:border-box;}
-html,body{background:var(--ink);font-family:var(--font-body);overflow:hidden;height:100vh;
+html,body{background:var(--ink);font-family:var(--font-body);overflow:hidden;height:100vh;width:100vw;
     display:flex;align-items:center;justify-content:center;-webkit-font-smoothing:antialiased;cursor:none;}
 
+/* Cursor personalizado del primer código */
 .cursor,.cursor-dot{position:fixed;pointer-events:none;z-index:9999;border-radius:50%;
     transform:translate(-50%,-50%);mix-blend-mode:difference;transition:opacity .3s var(--ease);}
 .cursor{width:30px;height:30px;border:1px solid rgba(247,243,237,.5);
@@ -27,9 +28,11 @@ html,body{background:var(--ink);font-family:var(--font-body);overflow:hidden;hei
 .cursor-dot{width:5px;height:5px;background:var(--accent);}
 @media(hover:none){.cursor,.cursor-dot{display:none;}html,body{cursor:auto;}}
 
-.deck{width:min(96vw,1340px);height:min(92vh,830px);position:relative;background:var(--paper);
-    border-radius:2px;overflow:hidden;
-    box-shadow:0 2px 4px rgba(43,33,24,.04),0 30px 100px rgba(0,0,0,.5),0 0 0 1px rgba(217,207,194,.4);}
+/* Escenario con ajuste proporcional de pantalla */
+.stage{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.deck{width:1320px;height:790px;position:relative;background:var(--paper);
+    border-radius:2px;overflow:hidden;transform-origin:center center;flex-shrink:0;
+    box-shadow:0 2px 4px rgba(43,33,24,.04),0 30px 100px rgba(0,0,0,.55),0 0 0 1px rgba(217,207,194,.38);}
 .grain{position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.045;
     background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     animation:grainShift 8s steps(10) infinite;}
@@ -38,8 +41,10 @@ html,body{background:var(--ink);font-family:var(--font-body);overflow:hidden;hei
     50%{transform:translate(-10%,5%);}60%{transform:translate(15%,0);}70%{transform:translate(0,10%);}
     80%{transform:translate(-15%,0);}90%{transform:translate(10%,5%);}}
 
-.slide{position:absolute;inset:0;padding:50px 68px 86px 68px;opacity:0;visibility:hidden;
-    transition:opacity .55s var(--ease-out),visibility 0s linear .55s;overflow-y:auto;overflow-x:hidden;z-index:1;}
+/* Láminas */
+.slide{position:absolute;inset:0;padding:44px 64px 72px 64px;opacity:0;visibility:hidden;
+    transition:opacity .55s var(--ease-out),visibility 0s linear .55s;overflow-y:auto;overflow-x:hidden;z-index:1;
+    display:flex;flex-direction:column;}
 .slide.active{opacity:1;visibility:visible;transition:opacity .55s var(--ease-out),visibility 0s;}
 .slide::-webkit-scrollbar{width:0;}
 .slide::before,.slide::after{content:'';position:absolute;border-radius:50%;pointer-events:none;
@@ -54,39 +59,41 @@ html,body{background:var(--ink);font-family:var(--font-body);overflow:hidden;hei
 @keyframes float2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(60px,-40px) scale(1.1);}}
 .slide>*{position:relative;z-index:1;}
 
-.presenter-tag{position:absolute;top:22px;right:68px;font-size:.58rem;letter-spacing:.18em;
+/* Etiqueta de expositor */
+.presenter-tag{position:absolute;top:22px;right:64px;font-size:.58rem;letter-spacing:.18em;
     text-transform:uppercase;color:var(--muted);font-weight:600;z-index:5;
-    padding:3px 10px;border:1px solid var(--line);background:rgba(253,251,248,.7);}
+    padding:3px 10px;border:1px solid var(--line);background:rgba(253,251,248,.75);}
 .presenter-tag.p1{color:var(--p1);border-color:var(--p1);}
 .presenter-tag.p2{color:var(--p2);border-color:var(--p2);}
 .presenter-tag.p3{color:var(--p3);border-color:var(--p3);}
 
-h1{font-family:var(--font-display);font-size:clamp(2.2rem,3.8vw,3.4rem);font-weight:400;
+/* Tipografía */
+h1{font-family:var(--font-display);font-size:3.4rem;font-weight:400;
     letter-spacing:-.025em;line-height:1.06;color:var(--ink);margin-bottom:8px;}
-h2{font-family:var(--font-display);font-size:clamp(1.5rem,2.4vw,2.1rem);font-weight:400;
-    color:var(--ink);margin-bottom:6px;line-height:1.2;max-width:28ch;}
+h2{font-family:var(--font-display);font-size:1.95rem;font-weight:400;
+    color:var(--ink);margin-bottom:4px;line-height:1.18;max-width:34ch;}
 h3{font-family:var(--font-body);font-size:.68rem;font-weight:600;letter-spacing:.18em;
-    text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+    text-transform:uppercase;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:12px;padding-right:120px;}
 h3::after{content:'';flex:1;height:1px;background:var(--line);transform:scaleX(0);
     transform-origin:left;transition:transform 1.1s var(--ease-out) .2s;}
 .slide.active h3::after{transform:scaleX(1);}
-p{font-size:clamp(.9rem,1.05vw,.98rem);line-height:1.6;color:var(--ink-soft);max-width:72ch;}
-.rule{width:36px;height:2px;background:var(--accent);margin:12px 0 18px 0;transition:width .7s var(--ease-out);}
-.slide.active .rule{width:60px;}
+p{font-size:.92rem;line-height:1.55;color:var(--ink-soft);max-width:72ch;}
+.rule{width:36px;height:2px;background:var(--accent);margin:10px 0 18px 0;transition:width .7s var(--ease-out);flex-shrink:0;}
+.slide.active .rule{width:62px;}
 .reveal{clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--ease-out);}
 .slide.active .reveal{clip-path:inset(0 0 0 0);}
 
-.stagger>*{opacity:0;transform:translateY(22px);
-    transition:opacity .8s var(--ease-out),transform .8s var(--ease-out);}
+.stagger>*{opacity:0;transform:translateY(20px);
+    transition:opacity .75s var(--ease-out),transform .75s var(--ease-out);}
 .slide.active .stagger>*{opacity:1;transform:translateY(0);}
 .slide.active .stagger>*:nth-child(1){transition-delay:.1s;}
-.slide.active .stagger>*:nth-child(2){transition-delay:.22s;}
-.slide.active .stagger>*:nth-child(3){transition-delay:.34s;}
-.slide.active .stagger>*:nth-child(4){transition-delay:.46s;}
-.slide.active .stagger>*:nth-child(5){transition-delay:.58s;}
+.slide.active .stagger>*:nth-child(2){transition-delay:.2s;}
+.slide.active .stagger>*:nth-child(3){transition-delay:.3s;}
+.slide.active .stagger>*:nth-child(4){transition-delay:.4s;}
+.slide.active .stagger>*:nth-child(5){transition-delay:.5s;}
 
-.cover{display:flex;flex-direction:column;justify-content:center;background:var(--ink);
-    color:var(--paper);padding:0 76px;overflow:hidden;}
+/* Portada */
+.cover{justify-content:center;background:var(--ink);color:var(--paper);padding:0 76px;overflow:hidden;}
 .cover::before{width:680px;height:680px;
     background:radial-gradient(circle,rgba(192,106,62,.22),transparent 60%);
     top:-200px;right:-180px;left:auto;bottom:auto;
@@ -95,18 +102,18 @@ p{font-size:clamp(.9rem,1.05vw,.98rem);line-height:1.6;color:var(--ink-soft);max
     background:radial-gradient(circle,rgba(176,141,79,.12),transparent 60%);
     bottom:-180px;left:-100px;top:auto;right:auto;
     animation:float2 24s ease-in-out infinite !important;opacity:1 !important;}
-.cover-art{position:absolute;right:-110px;top:50%;transform:translateY(-50%);
-    width:min(520px,48vw);height:auto;opacity:.85;z-index:0;pointer-events:none;
+.cover-art{position:absolute;right:-90px;top:50%;transform:translateY(-50%);
+    width:540px;height:auto;opacity:.85;z-index:0;pointer-events:none;
     animation:coverArtFloat 14s ease-in-out infinite;}
 @keyframes coverArtFloat{0%,100%{transform:translateY(-50%) rotate(0deg);}
     50%{transform:translateY(-52%) rotate(2deg);}}
-.cover h1{color:var(--paper);font-size:clamp(2.4rem,4.2vw,3.8rem);max-width:16ch;position:relative;z-index:1;}
-.cover .subtitle{color:#C9BCAA;font-size:1rem;margin-top:10px;letter-spacing:.02em;
-    font-style:italic;position:relative;z-index:1;max-width:42ch;}
-.cover .meta{margin-top:44px;color:#8A7D6F;font-size:.8rem;line-height:1.9;
-    letter-spacing:.04em;position:relative;z-index:1;}
+.cover h1{color:var(--paper);font-size:3.7rem;max-width:16ch;position:relative;z-index:1;}
+.cover .subtitle{color:#C9BCAA;font-size:1.02rem;margin-top:10px;letter-spacing:.02em;
+    font-style:italic;position:relative;z-index:1;max-width:48ch;}
+.cover .meta{margin-top:42px;color:#8A7D6F;font-size:.82rem;line-height:1.85;
+    letter-spacing:.03em;position:relative;z-index:1;}
 .cover .meta strong{color:var(--accent);font-weight:600;}
-.cover .rule{background:var(--accent);width:64px;margin:16px 0 20px 0;}
+.cover .rule{background:var(--accent);width:68px;margin:16px 0 20px 0;}
 .cover .word{display:inline-block;opacity:0;transform:translateY(30px) rotate(1.5deg);
     transition:opacity .9s var(--ease-out),transform .9s var(--ease-out);}
 .cover.active .word{opacity:1;transform:translateY(0) rotate(0);}
@@ -116,22 +123,29 @@ p{font-size:clamp(.9rem,1.05vw,.98rem);line-height:1.6;color:var(--ink-soft);max
 .cover .word:nth-child(4){transition-delay:.4s;}
 .cover .word:nth-child(5){transition-delay:.5s;}
 
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+/* Grids y tarjetas */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
 .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
 
 .card{background:var(--paper-deep);border:1px solid var(--line);border-radius:1px;
-    padding:18px 20px;transition:transform .4s var(--ease-out),border-color .3s var(--ease),
+    padding:16px 18px;transition:transform .4s var(--ease-out),border-color .3s var(--ease),
     box-shadow .4s var(--ease-out);position:relative;overflow:hidden;}
+.card::after{content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(192,106,62,.08),transparent 60%);
+    opacity:0;transition:opacity .35s var(--ease);pointer-events:none;}
 .card:hover{transform:translateY(-3px);border-color:var(--muted);box-shadow:0 10px 26px rgba(43,33,24,.08);}
+.card:hover::after{opacity:1;}
 .card.dark{background:var(--ink);color:var(--paper);border-color:var(--ink);}
 .card.dark p{color:#C9BCAA;}
+.card.dark strong{color:var(--paper);}
 .card.dark h4{color:var(--gold);}
 .card h4{font-family:var(--font-body);font-size:.62rem;text-transform:uppercase;
-    letter-spacing:.16em;color:var(--accent);margin-bottom:10px;font-weight:600;}
-.card p{font-size:.85rem;line-height:1.5;}
+    letter-spacing:.16em;color:var(--accent);margin-bottom:8px;font-weight:600;}
+.card p{font-size:.83rem;line-height:1.48;}
 
-.pill{display:inline-block;font-size:.58rem;font-weight:600;letter-spacing:.12em;
+.pill{display:inline-block;font-size:.57rem;font-weight:600;letter-spacing:.12em;
     text-transform:uppercase;padding:3px 9px;border:1px solid var(--line);
     color:var(--muted);margin-bottom:8px;background:transparent;}
 .pill.terracotta{border-color:var(--accent);color:var(--accent);}
@@ -140,219 +154,205 @@ p{font-size:clamp(.9rem,1.05vw,.98rem);line-height:1.6;color:var(--ink-soft);max
 .pill.plum{border-color:var(--plum);color:var(--plum);}
 .pill.red{border-color:var(--red);color:var(--red);}
 
-table{width:100%;border-collapse:collapse;font-size:.8rem;line-height:1.4;}
+/* Tablas */
+table{width:100%;border-collapse:collapse;font-size:.79rem;line-height:1.38;}
 th{text-align:left;font-size:.58rem;text-transform:uppercase;letter-spacing:.14em;
-    color:var(--muted);padding:8px 10px;border-bottom:1.5px solid var(--ink);font-weight:600;}
-td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;
-    color:var(--ink-soft);}
+    color:var(--muted);padding:7px 9px;border-bottom:1.5px solid var(--ink);font-weight:600;}
+td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft);}
 tbody tr:hover{background:rgba(192,106,62,.04);}
 tr:last-child td{border-bottom:none;}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap;}
 .hl{color:var(--accent);font-weight:600;}
 .ok{color:var(--green);font-weight:600;}
-.small{font-size:.7rem;color:var(--muted);line-height:1.5;}
-.formula{font-family:var(--font-display);font-size:.9rem;font-style:italic;
+.small{font-size:.71rem;color:var(--muted);line-height:1.46;}
+.formula{font-family:var(--font-display);font-size:.88rem;font-style:italic;
     background:var(--paper-deep);padding:10px 14px;border-left:2px solid var(--accent);
-    margin:10px 0;color:var(--ink);line-height:1.5;}
+    margin:10px 0;color:var(--ink);line-height:1.48;}
 
-.bignum{font-family:var(--font-display);font-size:clamp(1.6rem,2.6vw,2.3rem);
-    color:var(--ink);line-height:1;font-weight:400;}
-.bignum .arrow{color:var(--accent);font-family:var(--font-body);font-size:.7em;
-    margin:0 .1em;vertical-align:.15em;}
-.bignum-label{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--muted);font-weight:600;margin-bottom:8px;display:block;}
+.bignum{font-family:var(--font-display);font-size:2.05rem;color:var(--ink);line-height:1;font-weight:400;}
+.bignum-label{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;margin-bottom:6px;display:block;}
 
-.comp-chart{width:100%;height:auto;margin-top:8px;}
+/* Gráfico comparativo de barras horizontales (Tabla 1) */
+.comp-chart{width:100%;height:auto;margin-top:4px;}
 .comp-chart .bar{fill:var(--line);transition:fill .3s var(--ease);}
 .comp-chart .bar-hl{fill:var(--accent);}
-.comp-chart .lbl{font-family:var(--font-body);font-size:10px;fill:var(--ink-soft);font-weight:500;}
+.comp-chart .lbl{font-family:var(--font-body);font-size:10.5px;fill:var(--ink-soft);font-weight:500;}
 .comp-chart .lbl-hl{font-family:var(--font-body);font-size:11px;fill:var(--accent);font-weight:700;}
-.comp-chart .pct{font-family:var(--font-display);font-size:10px;fill:var(--muted);}
-.comp-chart .pct-hl{font-family:var(--font-display);font-size:11px;fill:var(--accent);font-weight:700;}
+.comp-chart .pct{font-family:var(--font-display);font-size:10.5px;fill:var(--muted);}
+.comp-chart .pct-hl{font-family:var(--font-display);font-size:11.5px;fill:var(--accent);font-weight:700;}
 .comp-chart rect{transform-origin:left center;transform:scaleX(0);
-    transition:transform 1.2s var(--ease-out);}
+    transition:transform 1.1s var(--ease-out);}
 .slide.active .comp-chart rect{transform:scaleX(1);}
-.slide.active .comp-chart rect:nth-of-type(1){transition-delay:.3s;}
-.slide.active .comp-chart rect:nth-of-type(2){transition-delay:.4s;}
-.slide.active .comp-chart rect:nth-of-type(3){transition-delay:.5s;}
-.slide.active .comp-chart rect:nth-of-type(4){transition-delay:.6s;}
-.slide.active .comp-chart rect:nth-of-type(5){transition-delay:.7s;}
+.slide.active .comp-chart rect:nth-of-type(1){transition-delay:.25s;}
+.slide.active .comp-chart rect:nth-of-type(2){transition-delay:.35s;}
+.slide.active .comp-chart rect:nth-of-type(3){transition-delay:.45s;}
+.slide.active .comp-chart rect:nth-of-type(4){transition-delay:.55s;}
+.slide.active .comp-chart rect:nth-of-type(5){transition-delay:.65s;}
 
-.act-map{width:100%;height:auto;margin-top:4px;}
-.act-map text{font-family:var(--font-body);font-size:9px;fill:var(--ink-soft);font-weight:500;text-anchor:middle;}
-.act-map text.title{font-size:11px;font-weight:600;fill:var(--ink);}
-.act-map .node circle{transition:transform .5s var(--ease-out);transform-origin:center;}
-.act-map .node:hover circle{transform:scale(1.08);}
-.act-map .link{stroke:var(--line);stroke-width:.8;fill:none;opacity:.7;}
+/* Mapa de actividades (Figura 3) */
+.act-map{width:100%;height:auto;}
+.act-map .node circle,.act-map .node rect{transition:transform .45s var(--ease-out);transform-origin:center;}
+.act-map .node:hover circle{transform:scale(1.06);}
 
-.forces{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:14px;}
-.force{padding:14px 12px;border-top:2px solid var(--line);text-align:center;
-    transition:transform .4s var(--ease-out);}
+/* Cinco fuerzas de Porter */
+.forces{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
+.force{padding:14px 13px;border:1px solid var(--line);border-top:3px solid var(--line);
+    background:var(--paper-deep);transition:transform .4s var(--ease-out);display:flex;flex-direction:column;}
 .force:hover{transform:translateY(-3px);}
-.force .name{font-size:.66rem;text-transform:uppercase;letter-spacing:.12em;
-    color:var(--muted);font-weight:600;margin-bottom:8px;}
-.force .lvl{font-family:var(--font-display);font-size:1rem;color:var(--ink);margin-bottom:4px;}
-.force .bar{height:3px;background:var(--line);position:relative;margin-top:8px;}
+.force .name{font-size:.62rem;text-transform:uppercase;letter-spacing:.12em;
+    color:var(--muted);font-weight:700;margin-bottom:4px;}
+.force .lvl{font-family:var(--font-display);font-size:1.08rem;color:var(--ink);margin-bottom:6px;}
+.force .desc{font-size:.73rem;line-height:1.42;color:var(--ink-soft);margin-bottom:10px;flex:1;}
+.force .bar{height:3px;background:var(--line);position:relative;margin-top:auto;}
 .force .bar::after{content:'';position:absolute;left:0;top:0;height:100%;width:0;
     background:var(--accent);transition:width 1s var(--ease-out);}
 .slide.active .force .bar::after{width:var(--fill,0%);}
-.force.alta{border-top-color:var(--red);}
+.force.alta{border-top-color:var(--red);background:#F4E8E6;}
+.force.alta .lvl{color:var(--red);}
 .force.alta .bar::after{background:var(--red);}
-.force.media-alta{border-top-color:var(--accent);}
 .force.media{border-top-color:var(--gold);}
 .force.media .bar::after{background:var(--gold);}
 .force.moderada{border-top-color:var(--green);}
 .force.moderada .bar::after{background:var(--green);}
 
-.market-chart{width:100%;height:auto;}
-.market-chart .bar{transform-origin:bottom;transform:scaleY(0);
-    transition:transform 1s var(--ease-out);}
-.slide.active .market-chart .bar{transform:scaleY(1);}
-.slide.active .market-chart .bar:nth-of-type(1){transition-delay:.3s;}
-.slide.active .market-chart .bar:nth-of-type(2){transition-delay:.45s;}
-.slide.active .market-chart .bar:nth-of-type(3){transition-delay:.6s;}
-.slide.active .market-chart .bar:nth-of-type(4){transition-delay:.75s;}
-.market-chart .lbl{font-family:var(--font-body);font-size:10px;fill:var(--ink-soft);font-weight:600;}
-.market-chart .val{font-family:var(--font-display);font-size:11px;fill:var(--ink);font-weight:700;}
-.market-chart .val-hl{fill:var(--accent);}
-    
+/* Cuota de mercado (barras horizontales apiladas) */
+.share-bar{display:flex;height:34px;border-radius:1px;overflow:hidden;border:1px solid var(--line);margin:10px 0 8px;}
+.share-seg{display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;
+    color:var(--paper);white-space:nowrap;transition:filter .3s;}
+.share-seg:hover{filter:brightness(1.08);}
 
-.vs{position:relative;height:260px;width:100%;max-width:380px;
-    margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;
-    border-left:2px solid var(--ink);padding-left:22px;}
-.vs-row{display:flex;align-items:center;justify-content:space-between;padding:2px 0;}
-.vs-label{font-family:var(--font-body);font-size:.62rem;font-weight:700;
-    letter-spacing:.16em;text-transform:uppercase;}
-.vs-bar{height:5px;flex:1;margin:0 14px;max-width:150px;transform-origin:left center;
-    transform:scaleX(0);transition:transform 1.3s var(--ease-out);}
+/* Value Stick estilo DeepSeek (2 columnas + tarjetas inferiores) */
+.vs-col-head{margin-bottom:16px;}
+.vs-col-head h4{font-family:var(--font-body);font-size:.66rem;text-transform:uppercase;
+    letter-spacing:.16em;color:var(--muted);font-weight:600;margin-bottom:4px;}
+.vs-col-head .vs-total{font-family:var(--font-display);font-size:1.22rem;color:var(--ink);}
+.vs-col-head .vs-total strong{color:var(--accent);font-weight:400;}
+
+.vs{position:relative;height:168px;width:100%;margin:0;
+    display:flex;flex-direction:column;justify-content:space-between;
+    border-left:2px solid var(--ink);padding-left:20px;}
+.vs-row{display:flex;align-items:center;gap:12px;padding:3px 0;}
+.vs-label{font-family:var(--font-body);font-size:.64rem;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;min-width:92px;}
+.vs-track{flex:1;height:5px;background:rgba(217,207,194,.4);position:relative;}
+.vs-bar{display:block;height:100%;transform-origin:left center;
+    transform:scaleX(0);transition:transform 1.25s var(--ease-out);}
 .slide.active .vs-bar{transform:scaleX(1);}
-.slide.active .vs-row:nth-child(1) .vs-bar{transition-delay:.3s;}
-.slide.active .vs-row:nth-child(2) .vs-bar{transition-delay:.5s;}
-.slide.active .vs-row:nth-child(3) .vs-bar{transition-delay:.7s;}
-.slide.active .vs-row:nth-child(4) .vs-bar{transition-delay:.9s;}
+.slide.active .vs-row:nth-child(1) .vs-bar{transition-delay:.25s;}
+.slide.active .vs-row:nth-child(2) .vs-bar{transition-delay:.45s;}
+.slide.active .vs-row:nth-child(3) .vs-bar{transition-delay:.65s;}
 .bar-wtp{background:var(--green);}
 .bar-price{background:var(--accent);}
 .bar-cost{background:var(--gold);}
-.bar-wts{background:var(--muted);}
-.vs-val{font-family:var(--font-display);font-size:.78rem;font-variant-numeric:tabular-nums;}
+.vs-val{font-family:var(--font-display);font-size:.84rem;
+    font-variant-numeric:tabular-nums;min-width:110px;text-align:right;white-space:nowrap;}
+.vs-note{margin-top:12px;font-size:.75rem;color:var(--muted);line-height:1.45;}
+.vs-cards{margin-top:26px;padding-top:22px;border-top:1px solid var(--line);}
 
-.kpi{text-align:center;padding:16px 14px;border:1px solid var(--line);background:var(--paper-deep);}
-.kpi .kpi-label{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--muted);font-weight:600;margin-bottom:10px;}
-.kpi .kpi-value{font-family:var(--font-display);font-size:clamp(1.2rem,1.9vw,1.6rem);
-    color:var(--ink);line-height:1.1;}
-.kpi .kpi-arrow{font-family:var(--font-body);font-size:.8rem;color:var(--accent);
-    margin:6px 0;font-weight:700;}
-.kpi .kpi-change{font-family:var(--font-display);font-size:clamp(1rem,1.5vw,1.25rem);
-    color:var(--accent);font-weight:700;}
-.kpi.positive{border-top:2px solid var(--green);}
-.kpi.positive .kpi-change{color:var(--green);}
+/* KPIs financieros */
+.kpi{text-align:center;padding:15px 14px;border:1px solid var(--line);background:var(--paper-deep);}
+.kpi .kpi-label{font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;margin-bottom:8px;}
+.kpi .kpi-value{font-family:var(--font-display);font-size:1.75rem;color:var(--ink);line-height:1.05;}
+.kpi.positive{border-top:2.5px solid var(--green);}
+.kpi.positive .kpi-value{color:var(--green);}
+.kpi.accent-top{border-top:2.5px solid var(--accent);}
 
+.roic-chart .bar-v{transform-origin:bottom;transform:scaleY(0);transition:transform 1.1s var(--ease-out);}
+.slide.active .roic-chart .bar-v{transform:scaleY(1);}
+.slide.active .roic-chart .bar-v.b1{transition-delay:.3s;}
+.slide.active .roic-chart .bar-v.b2{transition-delay:.5s;}
+
+/* WACC tabla compacta en Anexo */
 .wacc-table{font-size:.72rem;}
 .wacc-table td{padding:5px 8px;border-bottom:1px solid var(--line);}
-.wacc-table td:first-child{color:var(--muted);font-size:.68rem;}
+.wacc-table td:first-child{color:var(--muted);font-size:.69rem;}
 .wacc-table td:last-child{text-align:right;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;}
 .wacc-table tr.hl-row td{background:var(--paper-deep);color:var(--accent);font-weight:700;}
 
-/* Cycle 5 levels */
-.cycle5{display:flex;flex-direction:column;gap:8px;margin-top:8px;}
-.cycle-row{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:center;}
-.cycle-label{padding:10px 12px;background:var(--ink);color:var(--paper);text-align:center;
-    font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border-radius:2px;}
+/* Mapa estratégico 4 niveles + ciclo de refuerzo */
+.cycle4{display:flex;flex-direction:column;gap:7px;}
+.cycle-row{display:grid;grid-template-columns:152px 1fr;gap:12px;align-items:center;}
+.cycle-label{padding:9px 10px;background:var(--ink);color:var(--paper);text-align:center;
+    font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;border-radius:1px;}
+.cycle-label.p1{background:var(--accent);}
 .cycle-label.p2{background:var(--green);}
 .cycle-label.p3{background:var(--plum);}
-.cycle-content{display:flex;gap:8px;flex-wrap:wrap;}
-.cycle-pill{background:var(--paper-deep);border:1px solid var(--line);padding:8px 12px;
-    font-size:.7rem;color:var(--ink-soft);border-radius:2px;transition:transform .3s var(--ease),border-color .3s var(--ease);}
+.cycle-content{display:flex;gap:6px;flex-wrap:wrap;}
+.cycle-pill{background:var(--paper-deep);border:1px solid var(--line);padding:6px 10px;
+    font-size:.71rem;color:var(--ink-soft);border-radius:1px;transition:transform .3s var(--ease),border-color .3s var(--ease);}
 .cycle-pill:hover{transform:translateY(-2px);border-color:var(--accent);}
-.cycle-arrows{display:flex;justify-content:center;margin:4px 0;color:var(--accent);font-weight:700;font-size:.9rem;}
-.cycle-arrows.big{font-size:1.1rem;}
-.loop-note{margin-top:10px;padding:8px 14px;background:rgba(192,106,62,.08);
-    border-left:2px solid var(--accent);font-size:.72rem;color:var(--ink-soft);font-style:italic;
+.cycle-arrows{display:flex;justify-content:center;color:var(--accent);font-weight:700;font-size:.82rem;line-height:1;}
+.loop-note{margin-top:8px;padding:8px 12px;background:rgba(192,106,62,.08);
+    border-left:2px solid var(--accent);font-size:.73rem;color:var(--ink-soft);font-style:italic;
     font-family:var(--font-display);}
 
-.goal{background:var(--paper-deep);border:1px solid var(--line);
-    padding:22px 18px;text-align:center;position:relative;overflow:hidden;
-    transition:transform .4s var(--ease-out),border-color .3s var(--ease);}
-.goal:hover{transform:translateY(-4px);border-color:var(--accent);}
-.goal .g-num{font-family:var(--font-display);font-size:clamp(1.6rem,2.6vw,2.2rem);
-    color:var(--accent);line-height:1;margin-bottom:8px;font-weight:400;}
-.goal .g-label{font-size:.7rem;color:var(--ink-soft);line-height:1.4;}
-.goal .g-tag{position:absolute;top:8px;right:10px;font-size:.5rem;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--muted);font-weight:600;}
+/* Metas BSC laterales */
+.goal-row{display:flex;align-items:center;gap:14px;background:var(--paper-deep);
+    border:1px solid var(--line);border-left:3px solid var(--accent);padding:10px 14px;
+    transition:transform .35s var(--ease-out),border-color .3s;}
+.goal-row:hover{transform:translateX(4px);border-color:var(--accent);}
+.goal-row .g-num{font-family:var(--font-display);font-size:1.35rem;color:var(--accent);
+    min-width:86px;line-height:1;font-variant-numeric:tabular-nums;}
+.goal-row .g-label{font-size:.76rem;color:var(--ink-soft);line-height:1.35;}
+.goal-row.g-green{border-left-color:var(--green);}
+.goal-row.g-green .g-num{color:var(--green);}
 
-.closing-phrase{font-family:var(--font-display);font-size:clamp(1.1rem,1.7vw,1.4rem);
-    font-style:italic;color:var(--ink);line-height:1.45;text-align:center;
-    margin-top:26px;padding:0 20px;}
+.closing-phrase{font-family:var(--font-display);font-size:1.12rem;
+    font-style:italic;color:var(--ink);line-height:1.4;text-align:center;
+    margin-top:auto;padding:12px 16px 0;border-top:1px solid var(--line);}
 .closing-phrase em{color:var(--accent);font-style:italic;}
 
+/* Barra de progreso y navegación inferior */
 .progress-bar{position:absolute;top:0;left:0;right:0;height:2px;
     background:rgba(217,207,194,.3);z-index:100;}
-.progress-fill{height:100%;width:0;background:var(--accent);transition:width .55s var(--ease-out);}
+.progress-fill{height:100%;width:10%;background:var(--accent);transition:width .55s var(--ease-out);}
 
-.nav{position:absolute;bottom:0;left:0;right:0;height:56px;display:flex;
-    align-items:center;justify-content:space-between;padding:0 68px;
-    border-top:1px solid var(--line);background:rgba(253,251,248,.92);
-    backdrop-filter:blur(12px);font-size:.68rem;color:var(--muted);z-index:10;letter-spacing:.06em;}
+.nav{position:absolute;bottom:0;left:0;right:0;height:52px;display:flex;
+    align-items:center;justify-content:space-between;padding:0 64px;
+    border-top:1px solid var(--line);background:rgba(247,243,237,.93);
+    backdrop-filter:blur(10px);font-size:.68rem;color:var(--muted);z-index:10;letter-spacing:.06em;}
 .nav .progress{display:flex;gap:7px;align-items:center;}
-.dot{width:5px;height:5px;border-radius:50%;background:var(--line);
+.dot{width:6px;height:6px;border-radius:50%;background:var(--line);
     transition:background .4s var(--ease),transform .4s var(--ease),width .4s var(--ease);cursor:pointer;}
-.dot.on{background:var(--accent);transform:scale(1.2);width:18px;border-radius:3px;}
+.dot.on{background:var(--accent);transform:scale(1.15);width:18px;border-radius:3px;}
 .dot.p1.on{background:var(--p1);}
 .dot.p2.on{background:var(--p2);}
 .dot.p3.on{background:var(--p3);}
-.nav .hint{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;}
+.nav .hint{font-size:.58rem;letter-spacing:.11em;text-transform:uppercase;}
 
-.vs-bar-v {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    transform-origin: bottom;
-    transform: scaleY(0); /* Inicia en 0 para la animación */
-    transition: transform 1.2s var(--ease-out);
-}
-.slide.active .vs-bar-v {
-    transform: scaleY(1); /* Crece hasta su tamaño real */
-}
-/* Delays escalonados para que la animación se vea fluida */
-.slide.active .vs-bar-green { transition-delay: 0.2s; }
-.slide.active .vs-bar-blue { transition-delay: 0.4s; }
+/* Panel flotante del guion (tecla N) en la misma paleta editorial */
+.notes-panel{position:fixed;top:18px;right:18px;width:410px;max-height:calc(100vh - 36px);
+    background:rgba(43,33,24,.96);color:var(--paper);border:1px solid rgba(192,106,62,.45);
+    border-radius:2px;padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,0,.6);
+    display:none;flex-direction:column;gap:12px;z-index:2000;overflow-y:auto;cursor:auto;}
+.notes-panel.open{display:flex;}
+.notes-head{display:flex;justify-content:space-between;align-items:center;
+    border-bottom:1px solid rgba(217,207,194,.2);padding-bottom:10px;}
+.notes-speaker{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;}
+.notes-time{font-size:.68rem;color:#C9BCAA;margin-top:2px;}
+.notes-body{font-size:.82rem;line-height:1.58;color:#EDE6DA;white-space:pre-line;}
+.timer-wrap{display:flex;align-items:center;gap:6px;}
+.timer-val{font-family:var(--font-display);font-size:.9rem;color:var(--paper);
+    padding:3px 9px;border:1px solid rgba(192,106,62,.5);background:rgba(192,106,62,.16);}
+.n-btn{background:transparent;color:var(--paper);border:1px solid rgba(217,207,194,.35);
+    padding:3px 8px;font-size:.7rem;cursor:pointer;transition:border-color .2s,color .2s;}
+.n-btn:hover{border-color:var(--accent);color:var(--accent);}
 
-.vs-bar-green { background: #5D9C87; bottom: 0; }
-.vs-bar-blue { background: #7E9EC4; }
-
-.vs-label-v {
-    position: absolute;
-    right: 100%;
-    text-align: right;
-    padding-right: 12px;
-    font-size: 0.65rem;
-    color: var(--muted);
-    white-space: nowrap;
-    line-height: 1.3;
-    width: 130px;
-}
-.vs-label-v-right {
-    position: absolute;
-    left: 100%;
-    text-align: left;
-    padding-left: 12px;
-    font-size: 0.6rem;
-    color: var(--muted);
-    white-space: nowrap;
-    line-height: 1.3;
-    width: 150px;
-}    
-@media(max-width:900px){
-    .slide{padding:34px 26px 78px 26px;}
-    .grid-2,.grid-3,.grid-4,.forces{grid-template-columns:1fr;}
-    .cycle-row{grid-template-columns:1fr;}
-    .cover{padding:0 30px;}
-    .cover-art{opacity:.4;right:-180px;}
-    .nav{padding:0 26px;}
-    .presenter-tag{right:26px;}
-    .cursor,.cursor-dot{display:none;}
-    html,body{cursor:auto;}
+/* Exportación limpia a PDF */
+@media print{
+    @page{size:1320px 790px;margin:0;}
+    html,body{background:#fff;height:auto;width:auto;overflow:visible;display:block;cursor:auto;}
+    .cursor,.cursor-dot,.notes-panel,.nav,.progress-bar{display:none !important;}
+    .stage{display:block;height:auto;width:auto;overflow:visible;}
+    .deck{transform:none !important;box-shadow:none;height:auto;overflow:visible;}
+    .slide{position:relative !important;opacity:1 !important;visibility:visible !important;
+        height:790px;page-break-after:always;break-after:page;}
+    .reveal{clip-path:none !important;}
+    .stagger>*{opacity:1 !important;transform:none !important;}
+    .vs-bar,.comp-chart rect,.roic-chart .bar-v{transform:none !important;}
+    .force .bar::after{width:var(--fill,50%) !important;}
 }
 @media(prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;}
@@ -364,12 +364,14 @@ tr:last-child td{border-bottom:none;}
 <div class="cursor" id="cursor"></div>
 <div class="cursor-dot" id="cursorDot"></div>
 
-<div class="deck" id="deck">
+<div class="stage" id="stage">
+  <div class="deck" id="deck">
     <div class="grain"></div>
     <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
 
     <!-- 1 · PORTADA -->
-    <section class="slide active cover" data-title="Portada" data-presenter="1">
+    <section class="slide active cover" data-title="Portada" data-presenter="1" data-speaker="Apertura · Persona 1" data-time="Inicio" data-notes="Saludo inicial:
+&quot;Buenos días, profesores y compañeros. Somos el Grupo 7 y presentamos el plan estratégico de la Escuela de Administración de Negocios de la UCSP.&quot;">
         <svg class="cover-art" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
                 <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -406,59 +408,61 @@ tr:last-child td{border-bottom:none;}
             <span class="word">Estratégico</span>
         </h1>
         <div class="rule"></div>
-        <p class="subtitle">· Grupo 7 ·</p>
+        <p class="subtitle">De la diferenciación humanista a la primera opción del sur del Perú · Grupo 7</p>
         <div class="meta">
             <strong>Beltrán · Cáceres · Medina Gonzales · Medina López · Portugal</strong><br>
-            Curso: Planeamiento Estratégico · Semestre VIII · 2026-2<br>
-            Profesores:  Juan Pablo Manrique Málaga · Teresa Micaela Peralta Gutierrez <br>
-            <span style="color:#5C5147;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;">UCSP · Arequipa</span>
+            Curso: Planeamiento Estratégico · ADM 8-1 · Semestre VIII · 2026-2<br>
+            Profesores: Teresa Micaela Peralta Gutierrez · Juan Pablo Manrique Málaga<br>
+            <span style="color:#6E6155;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;">Universidad Católica San Pablo · Arequipa</span>
         </div>
     </section>
 
     <!-- 2 · OBJETIVO Y ALCANCE -->
-    <section class="slide" data-title="Objetivo y alcance" data-presenter="1">
-        <div class="presenter-tag p1">Persona 1</div>
-        <h3>01 · Objetivo y alcance</h3>
+    <section class="slide" data-title="Objetivo y alcance" data-presenter="1" data-speaker="Persona 1 (Min 0:00 – 1:30)" data-time="1,5 min" data-notes="1. INTRODUCCIÓN Y DECLARACIÓN ESTRATÉGICA (Parte 1)
+&quot;La Escuela forma profesionales con base humanista y valores cristianos. Pero muchas universidades compiten por el mismo estudiante, y la pregunta es qué hace realmente distinta a la Escuela y si eso es lo que el postulante valora.
+Nuestra propuesta es ser, al 2030, la primera opción de pregrado en negocios del sur del Perú, para jóvenes de 16 a 18 años que buscan una formación integral con alta exigencia académica.
+Nuestro mercado es el sur del Perú, con Arequipa como sede y mercado principal. Nuestro cliente son jóvenes con vocación empresarial que valoran los principios y la exigencia académica.
+Medimos el objetivo con el porcentaje de postulantes que nos eligen en primer lugar. En nuestra encuesta, el 65,2 % de los estudiantes dijo que la Escuela fue su primera opción. Hay una base sólida y espacio para crecer.
+Y un hallazgo clave: lo humanista no fue el criterio principal de elección. Pesaron más la exigencia académica y la plana docente. Por eso nuestra propuesta combina ambas cosas.&quot;">
+        <div class="presenter-tag p1">Persona 1 · 1/3</div>
+        <h3>01 · Declaración estratégica · objetivo y alcance</h3>
         <h2 class="reveal">Para 2030: primera opción de pregrado en negocios del sur del Perú</h2>
         <div class="rule"></div>
-        <div class="grid-2" style="margin-top:4px;">
+        <div class="grid-2" style="margin-top:4px;flex:1;align-items:start;">
             <div>
                 <span class="pill terracotta">Objetivo 2030</span>
-                <p style="font-size:.95rem;margin-top:8px;"><strong>Ser la primera opción de pregrado en negocios del sur del Perú</strong>, por una formación humanística integral dirigida a jóvenes de 16 a 18 años que buscan combinar excelencia académica con visión innovadora, global y centrada en la persona.</p>
-                <div style="margin-top:20px;">
-                    <span class="pill">Cómo se mide</span>
-                    <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px;">
-                        <div class="card" style="padding:12px 14px;">
+                <p style="font-size:.94rem;margin-top:6px;"><strong>Ser la primera opción de pregrado en negocios del sur del Perú</strong>, dirigida a jóvenes de 16 a 18 años que buscan combinar una formación humanística integral con <strong>alta exigencia académica</strong>.</p>
+                <div style="margin-top:18px;">
+                    <span class="pill">Evidencia empírica · Encuesta (n = 23)</span>
+                    <div class="stagger" style="margin-top:8px;display:flex;flex-direction:column;gap:12px;">
+                        <div class="card" style="padding:14px 16px;">
                             <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
-                                <span style="font-size:.8rem;color:var(--ink-soft);">% de postulantes del sur que eligen la Escuela en <strong>primer lugar</strong></span>
-                                <span class="bignum" style="font-size:1.3rem;color:var(--accent);">65,2%</span>
+                                <span style="font-size:.82rem;color:var(--ink-soft);">Estudiantes que eligieron la Escuela como <strong>primera opción</strong></span>
+                                <span class="bignum" style="font-size:1.65rem;color:var(--accent);">65,2%</span>
                             </div>
-                            <p class="small" style="margin-top:4px;">Encuesta preliminar: 15 de 23 estudiantes ya la eligieron primero.</p>
+                            <p class="small" style="margin-top:5px;">15 de 23 encuestados (34,8 % consideró otras alternativas): base sólida con espacio para crecer.</p>
                         </div>
-                        <div class="card" style="padding:12px 14px;">
-                            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
-                                <span style="font-size:.8rem;color:var(--ink-soft);">% que ve la <strong>formación humanista</strong> como atributo principal</span>
-                                <span class="bignum" style="font-size:1.3rem;color:var(--accent);">30%</span>
-                            </div>
-                            <p class="small" style="margin-top:4px;">Meta al 2030 según BSC del trabajo.</p>
+                        <div class="card dark" style="padding:14px 16px;">
+                            <h4>Hallazgo clave de elección</h4>
+                            <p style="font-size:.83rem;">Lo humanista <strong>no fue el criterio principal</strong>: pesaron más la <strong>exigencia académica</strong> y la <strong>plana docente</strong>. Por eso nuestra propuesta combina identidad humanista con rigor académico.</p>
                         </div>
                     </div>
                 </div>
             </div>
             <div>
-                <span class="pill plum">Alcance</span>
-                <div class="stagger" style="margin-top:10px;display:flex;flex-direction:column;gap:12px;">
-                    <div class="card" style="border-left:2px solid var(--plum);">
+                <span class="pill plum">Alcance estratégico</span>
+                <div class="stagger" style="margin-top:8px;display:flex;flex-direction:column;gap:13px;">
+                    <div class="card" style="border-left:2.5px solid var(--plum);">
                         <h4>Ubicación</h4>
-                        <p style="font-size:.85rem;">Arequipa (sede y mercado principal), Tacna, Moquegua, Puno y Cusco.</p>
+                        <p><strong>Sur del Perú:</strong> Arequipa (sede y mercado principal), Puno, Moquegua, Cusco y Tacna.</p>
                     </div>
-                    <div class="card" style="border-left:2px solid var(--plum);">
-                        <h4>Cliente</h4>
-                        <p style="font-size:.85rem;">Jóvenes de 16 a 18 años con interés en negocios, valores y formación integral; familias que sostienen la cuota.</p>
+                    <div class="card" style="border-left:2.5px solid var(--plum);">
+                        <h4>Cliente objetivo</h4>
+                        <p>Jóvenes de 16 a 18 años con vocación empresarial (finanzas, marketing, emprendimiento) que valoran principios y exigencia; familias que sostienen la cuota.</p>
                     </div>
-                    <div class="card" style="border-left:2px solid var(--plum);">
+                    <div class="card" style="border-left:2.5px solid var(--plum);">
                         <h4>Integración vertical</h4>
-                        <p style="font-size:.85rem;">Diseño curricular, selección docente y tutoría bajo gestión directa de la Escuela.</p>
+                        <p>Diseño curricular, selección docente, enseñanza y tutorías individuales gestionados directamente por la Escuela para asegurar coherencia.</p>
                     </div>
                 </div>
             </div>
@@ -466,586 +470,681 @@ tr:last-child td{border-bottom:none;}
     </section>
 
     <!-- 3 · TRADE-OFFS -->
-    <section class="slide" data-title="Trade-offs" data-presenter="1">
-        <div class="presenter-tag p1">Persona 1</div>
-        <h3>02 · Trade-offs</h3>
-        <h2 class="reveal">Lo que elegimos y a lo que renunciamos</h2>
+    <section class="slide" data-title="Trade-offs" data-presenter="1" data-speaker="Persona 1 (Min 1:30 – 3:00)" data-time="1,5 min" data-notes="1. DECLARACIÓN ESTRATÉGICA – CUATRO TRADE-OFFS (Parte 2)
+&quot;Una estrategia se define tanto por lo que decide no hacer como por lo que hace. Por eso definimos cuatro trade-offs.
+Primero, acompañamiento personalizado: máximo 21 alumnos por clase. Renunciamos al volumen masivo y a las economías de escala.
+Segundo, selección de docentes: priorizamos vocación y afinidad con el enfoque humanista, aunque eso eleve la planilla.
+Tercero, malla curricular: el 28,57 % de los cursos son de humanidades, frente a 11,3 % en la UCSM, 14,8 % en la UTP y 14,1 % en la UPT. Renunciamos a llenar la malla de cursos de moda, como inteligencia artificial o ERP.
+Cuarto, especialización: solo Finanzas, Marketing y Emprendimiento. Renunciamos a ofertas más amplias, como comercio internacional o logística.&quot;">
+        <div class="presenter-tag p1">Persona 1 · 2/3</div>
+        <h3>02 · Decisiones de enfoque · trade-offs</h3>
+        <h2 class="reveal">Lo que elegimos hacer y a lo que renunciamos</h2>
         <div class="rule"></div>
-        <div class="grid-2">
+        <div class="grid-2" style="align-items:center;margin-top:6px;">
             <div class="stagger">
                 <table>
-                    <thead><tr><th>Elegimos</th><th>Renunciamos a</th></tr></thead>
+                    <thead><tr><th>Dimensión</th><th>Elegimos</th><th>Renunciamos a</th></tr></thead>
                     <tbody>
-                        <tr><td><strong>21 alumnos por clase</strong></td><td>Economías de escala y volumen masivo</td></tr>
-                        <tr><td><strong>Docentes por vocación</strong> y perfil humanista</td><td>Docentes contratados solo por costo y horas</td></tr>
-                        <tr><td><strong>28,57% de humanidades</strong> en la malla</td><td>Cursos técnicos de moda (IA aplicada, ERP, simulación)</td></tr>
-                        <tr><td><strong>Tres especializaciones</strong>: Finanzas, Marketing, Emprendimiento</td><td>Oferta amplia: comercio internacional, logística y otras</td></tr>
+                        <tr>
+                            <td><strong>Acompañamiento</strong></td>
+                            <td>Máximo <strong>21 alumnos</strong> por clase</td>
+                            <td>Volumen masivo y economías de escala</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Plana docente</strong></td>
+                            <td>Vocación y afinidad humanista (eleva planilla)</td>
+                            <td>Contratación solo por horas y menor costo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Malla curricular</strong></td>
+                            <td><strong>28,57 %</strong> de humanidades (20/70 cursos)</td>
+                            <td>Llenar la malla con cursos de moda (IA aplicada, ERP)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Especialización</strong></td>
+                            <td>Solo <strong>Finanzas, Marketing y Emprendimiento</strong></td>
+                            <td>Oferta amplia (comercio internacional, logística)</td>
+                        </tr>
                     </tbody>
                 </table>
-                <p class="small" style="margin-top:14px;">Cada renuncia es deliberada: sostiene la promesa y explica el costo incremental del modelo.</p>
+                <div class="formula" style="margin-top:16px;">
+                    Cada renuncia es deliberada: protege la promesa formativa y explica la estructura de costos del modelo.
+                </div>
             </div>
-            <div>
+            <div class="card" style="padding:20px 22px;">
                 <span class="pill terracotta">Evidencia · Tabla 1</span>
-                <p class="small" style="margin:6px 0 10px 0;">% de cursos de humanidades en universidades del sur</p>
-                <svg class="comp-chart" viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
-                    <text x="82" y="30" class="lbl-hl" text-anchor="end">UCSP</text>
-                    <rect x="92" y="20" width="200" height="14" class="bar-hl" rx="1"/>
-                    <text x="300" y="30" class="pct-hl">28,57%</text>
-                    <text x="82" y="60" class="lbl" text-anchor="end">UCSM</text>
-                    <rect x="92" y="50" width="79" height="14" class="bar" rx="1"/>
-                    <text x="300" y="60" class="pct">11,3%</text>
-                    <text x="82" y="90" class="lbl" text-anchor="end">UAC</text>
-                    <rect x="92" y="80" width="115" height="14" class="bar" rx="1"/>
-                    <text x="300" y="90" class="pct">16,4%</text>
-                    <text x="82" y="120" class="lbl" text-anchor="end">UPT</text>
-                    <rect x="92" y="110" width="99" height="14" class="bar" rx="1"/>
-                    <text x="300" y="120" class="pct">14,1%</text>
-                    <text x="82" y="150" class="lbl" text-anchor="end">UTP</text>
-                    <rect x="92" y="140" width="104" height="14" class="bar" rx="1"/>
-                    <text x="300" y="150" class="pct">14,8%</text>
-                    <line x1="92" y1="168" x2="292" y2="168" stroke="#D9CFC2" stroke-width="0.8"/>
-                    <text x="92" y="182" class="pct" text-anchor="middle">0%</text>
-                    <text x="192" y="182" class="pct" text-anchor="middle">20%</text>
-                    <text x="292" y="182" class="pct" text-anchor="middle">40%</text>
+                <p class="small" style="margin:2px 0 12px 0;">Proporción de cursos de humanidades en universidades del sur del Perú</p>
+                <svg class="comp-chart" viewBox="0 0 360 225" xmlns="http://www.w3.org/2000/svg">
+                    <text x="96" y="30" class="lbl-hl" text-anchor="end">UCSP (20/70)</text>
+                    <rect x="106" y="18" width="190" height="16" class="bar-hl" rx="1"/>
+                    <text x="304" y="30" class="pct-hl">28,57%</text>
+
+                    <text x="96" y="64" class="lbl" text-anchor="end">UAC (10/61)</text>
+                    <rect x="106" y="52" width="109" height="15" class="bar" rx="1"/>
+                    <text x="223" y="64" class="pct">16,4%</text>
+
+                    <text x="96" y="98" class="lbl" text-anchor="end">UTP (8/54)</text>
+                    <rect x="106" y="86" width="98" height="15" class="bar" rx="1"/>
+                    <text x="212" y="98" class="pct">14,8%</text>
+
+                    <text x="96" y="132" class="lbl" text-anchor="end">UPT (9/64)</text>
+                    <rect x="106" y="120" width="94" height="15" class="bar" rx="1"/>
+                    <text x="208" y="132" class="pct">14,1%</text>
+
+                    <text x="96" y="166" class="lbl" text-anchor="end">UCSM (6/53)</text>
+                    <rect x="106" y="154" width="75" height="15" class="bar" rx="1"/>
+                    <text x="189" y="166" class="pct">11,3%</text>
+
+                    <line x1="106" y1="186" x2="310" y2="186" stroke="#D9CFC2" stroke-width="0.9"/>
+                    <text x="106" y="202" class="pct" text-anchor="middle">0%</text>
+                    <text x="206" y="202" class="pct" text-anchor="middle">15%</text>
+                    <text x="306" y="202" class="pct" text-anchor="middle">30%</text>
                 </svg>
+                <p class="small" style="margin-top:6px;">Único indicador comparable donde la UCSP supera a todos sus competidores regionales.</p>
             </div>
         </div>
     </section>
 
-    <!-- 4 · VENTAJA Y MAPA -->
-    <section class="slide" data-title="Ventaja y mapa" data-presenter="1">
-        <div class="presenter-tag p1">Persona 1</div>
-        <h3>03 · Ventaja competitiva y sistema de actividades</h3>
-        <h2 class="reveal">Cuatro ejes que se refuerzan entre sí</h2>
+    <!-- 4 · VENTAJA Y MAPA DE ACTIVIDADES (FIGURA 3) -->
+    <section class="slide" data-title="Ventaja y mapa" data-presenter="1" data-speaker="Persona 1 (Min 3:00 – 5:00)" data-time="2 min" data-notes="2. VENTAJA COMPETITIVA Y MAPA DE ACTIVIDADES (Figura 3)
+[No explicar el calce por órdenes; explicar cómo se complementan.]
+&quot;Nuestra propuesta de valor une formación humanista, exigencia académica y proyección internacional. La diferenciación no está en un atributo aislado, porque otras universidades también tienen docentes, convenios o simuladores. Está en cómo se complementan alrededor de la persona.
+En el centro del mapa está la formación humanista e integral, y de ella se sostienen cuatro grupos de actividades que se refuerzan entre sí.
+La selección exigente de docentes trae profesores con posgrado, vocación y perfil humanista. Ellos enseñan las menciones, guían los proyectos y también acompañan al estudiante.
+El acompañamiento personalizado, con grupos de 21, tutorías y soporte psicopedagógico, solo funciona porque hay docentes con ese perfil.
+La ruta de internacionalización, con convenios, movilidad y clases espejo, amplía lo que ese docente puede ofrecer. Un mismo convenio marco sostiene varias iniciativas.
+Y el aprendizaje práctico, con simuladores, el centro CEE y la incubadora Kaman, lleva a la práctica lo aprendido en las menciones.
+Ninguna actividad funciona sola, y por eso la propuesta es difícil de copiar. Le cedo la palabra a mi compañero para analizar la industria.&quot;">
+        <div class="presenter-tag p1">Persona 1 · 3/3</div>
+        <h3>03 · Ventaja competitiva y mapa de actividades · Figura 3</h3>
+        <h2 class="reveal">Cuatro grupos de actividades que se complementan alrededor de la persona</h2>
         <div class="rule"></div>
-        <svg class="act-map" viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg">
-            <g class="link">
-                <line x1="450" y1="80" x2="200" y2="180"/>
-                <line x1="450" y1="80" x2="700" y2="180"/>
-                <line x1="450" y1="80" x2="200" y2="300"/>
-                <line x1="450" y1="80" x2="700" y2="300"/>
-                <line x1="200" y1="180" x2="700" y2="180"/>
-                <line x1="200" y1="180" x2="200" y2="300"/>
-                <line x1="700" y1="180" x2="700" y2="300"/>
-                <line x1="200" y1="300" x2="700" y2="300"/>
-                <line x1="200" y1="180" x2="700" y2="300"/>
-                <line x1="700" y1="180" x2="200" y2="300"/>
-            </g>
+        <svg class="act-map" viewBox="0 0 1180 340" xmlns="http://www.w3.org/2000/svg" style="margin-top:2px;">
+            <!-- Anillo de refuerzo mutuo -->
+            <path d="M 380 86 Q 590 22 800 86" fill="none" stroke="#B08D4F" stroke-width="1.4" stroke-dasharray="5,4"/>
+            <path d="M 380 254 Q 590 318 800 254" fill="none" stroke="#B08D4F" stroke-width="1.4" stroke-dasharray="5,4"/>
+            <line x1="205" y1="142" x2="205" y2="198" stroke="#B08D4F" stroke-width="1.4" stroke-dasharray="5,4"/>
+            <line x1="975" y1="142" x2="975" y2="198" stroke="#B08D4F" stroke-width="1.4" stroke-dasharray="5,4"/>
+            <!-- Conexiones al núcleo -->
+            <line x1="380" y1="102" x2="490" y2="152" stroke="#C06A3E" stroke-width="2"/>
+            <line x1="800" y1="102" x2="690" y2="152" stroke="#C06A3E" stroke-width="2"/>
+            <line x1="380" y1="238" x2="490" y2="188" stroke="#C06A3E" stroke-width="2"/>
+            <line x1="800" y1="238" x2="690" y2="188" stroke="#C06A3E" stroke-width="2"/>
+
+            <!-- Clúster 1: Selección docente -->
             <g class="node">
-                <circle cx="450" cy="80" r="52" fill="#C06A3E"/>
-                <text x="450" y="78" class="title" fill="#F7F3ED" style="font-size:12px;">Formación</text>
-                <text x="450" y="92" class="title" fill="#F7F3ED" style="font-size:12px;">humanista</text>
+                <rect x="20" y="34" width="360" height="108" rx="2" fill="#EDE6DA" stroke="#4A6B57" stroke-width="1.5"/>
+                <rect x="20" y="34" width="360" height="24" fill="#4A6B57"/>
+                <text x="34" y="50" font-family="Inter,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#F7F3ED">1 · SELECCIÓN EXIGENTE DE DOCENTES</text>
+                <text x="34" y="79" font-family="Inter,sans-serif" font-size="11.5" fill="#2B2118" font-weight="600">Posgrado · Vocación · Perfil humanista y ético</text>
+                <text x="34" y="100" font-family="Inter,sans-serif" font-size="10.5" fill="#4A3F35">Enseñan menciones, guían proyectos y acompañan</text>
+                <text x="34" y="119" font-family="Inter,sans-serif" font-size="10.5" fill="#4A3F35">directamente al estudiante.</text>
             </g>
+
+            <!-- Clúster 2: Acompañamiento -->
             <g class="node">
-                <circle cx="200" cy="180" r="46" fill="#4A6B57"/>
-                <text x="200" y="178" class="title" fill="#F7F3ED" style="font-size:11px;">Selección</text>
-                <text x="200" y="192" class="title" fill="#F7F3ED" style="font-size:11px;">docente</text>
+                <rect x="800" y="34" width="360" height="108" rx="2" fill="#EDE6DA" stroke="#4A6B57" stroke-width="1.5"/>
+                <rect x="800" y="34" width="360" height="24" fill="#4A6B57"/>
+                <text x="814" y="50" font-family="Inter,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#F7F3ED">2 · ACOMPAÑAMIENTO PERSONALIZADO</text>
+                <text x="814" y="79" font-family="Inter,sans-serif" font-size="11.5" fill="#2B2118" font-weight="600">Grupos ≤ 21 · Tutorías · Soporte psicopedagógico</text>
+                <text x="814" y="100" font-family="Inter,sans-serif" font-size="10.5" fill="#4A3F35">Solo funciona porque existen docentes con</text>
+                <text x="814" y="119" font-family="Inter,sans-serif" font-size="10.5" fill="#4A3F35">vocación formativa y dedicación cercana.</text>
             </g>
+
+            <!-- Clúster 3: Internacionalización -->
             <g class="node">
-                <circle cx="700" cy="180" r="46" fill="#4A6B57"/>
-                <text x="700" y="178" class="title" fill="#F7F3ED" style="font-size:11px;">Acompaña-</text>
-                <text x="700" y="192" class="title" fill="#F7F3ED" style="font-size:11px;">miento</text>
+                <rect x="20" y="198" width="360" height="108" rx="2" fill="#EDE6DA" stroke="#B08D4F" stroke-width="1.5"/>
+                <rect x="20" y="198" width="360" height="24" fill="#B08D4F"/>
+                <text x="34" y="214" font-family="Inter,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#F7F3ED">3 · RUTA DE INTERNACIONALIZACIÓN</text>
+                <text x="34" y="243" font-family="Inter,sans-serif" font-size="11.5" fill="#2B2118" font-weight="600">+80 convenios · Movilidad · Clases espejo · ACBSP</text>
+                <text x="34" y="264" font-family="Inter,sans-serif" font-size="10.5" fill="#4A3F35">Amplía el alcance del docente; un mismo</text>
+                <text x="34" y="283" font-family="Inter,sans-serif" font-size="10.5" fill="#4A3F35">convenio marco sostiene múltiples iniciativas.</text>
             </g>
+
+            <!-- Clúster 4: Aprendizaje práctico -->
             <g class="node">
-                <circle cx="200" cy="300" r="46" fill="#B08D4F"/>
-                <text x="200" y="298" class="title" fill="#F7F3ED" style="font-size:11px;">Malla y</text>
-                <text x="200" y="312" class="title" fill="#F7F3ED" style="font-size:11px;">especialización</text>
+                <rect x="800" y="198" width="360" height="108" rx="2" fill="#EDE6DA" stroke="#B08D4F" stroke-width="1.5"/>
+                <rect x="800" y="198" width="360" height="24" fill="#B08D4F"/>
+                <text x="814" y="214" font-family="Inter,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2" fill="#F7F3ED">4 · APRENDIZAJE PRÁCTICO</text>
+                <text x="814" y="243" font-family="Inter,sans-serif" font-size="11.5" fill="#2B2118" font-weight="600">CompanyGame · Centro CEE · Incubadora Kaman</text>
+                <text x="814" y="264" font-family="Inter,sans-serif" font-size="10.5" fill="#4A3F35">Lleva a la práctica real lo aprendido en las</text>
+                <text x="814" y="283" font-family="Inter,sans-serif" font-size="10.5" fill="#4A3F35">menciones de Finanzas, Marketing y Emprendimiento.</text>
             </g>
+
+            <!-- Núcleo Central -->
             <g class="node">
-                <circle cx="700" cy="300" r="46" fill="#B08D4F"/>
-                <text x="700" y="298" class="title" fill="#F7F3ED" style="font-size:11px;">Internacionali-</text>
-                <text x="700" y="312" class="title" fill="#F7F3ED" style="font-size:11px;">zación</text>
+                <circle cx="590" cy="170" r="96" fill="#2B2118" stroke="#C06A3E" stroke-width="3.5"/>
+                <text x="590" y="142" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4" fill="#B08D4F">NÚCLEO</text>
+                <text x="590" y="166" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#F7F3ED">Formación</text>
+                <text x="590" y="186" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#F7F3ED">humanista</text>
+                <text x="590" y="205" text-anchor="middle" font-family="Georgia,serif" font-size="15" font-style="italic" fill="#C06A3E">e integral</text>
+                <text x="590" y="228" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#C9BCAA">28,57 % humanidades</text>
             </g>
-            <text x="450" y="200" class="small" font-family="Inter" font-size="9" fill="#8A7D6F" text-anchor="middle">Sistema de actividades</text>
         </svg>
-        <div class="grid-3 stagger" style="margin-top:14px;">
-            <div class="card" style="border-left:2px solid var(--accent);">
-                <h4>Calce de primer orden</h4>
-                <p style="font-size:.82rem;">El enfoque humanista aparece en todas las actividades: docentes, proyectos, internacionalización.</p>
+
+        <div class="card dark" style="margin-top:16px;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:24px;">
+            <div>
+                <h4 style="margin-bottom:4px;">Por qué es difícil de imitar</h4>
+                <p style="font-size:.86rem;">Otras universidades también tienen docentes, convenios o simuladores; la diferenciación radica en <strong>cómo se refuerzan mutuamente alrededor de la persona</strong>.</p>
             </div>
-            <div class="card" style="border-left:2px solid var(--gold);">
-                <h4>Calce de segundo orden</h4>
-                <p style="font-size:.82rem;">Simuladores, CEE y Kaman complementan y potencian la formación teórica.</p>
-            </div>
-            <div class="card" style="border-left:2px solid var(--green);">
-                <h4>Calce de tercer orden</h4>
-                <p style="font-size:.82rem;">Se comparten recursos: docentes, convenios y redes sostienen varias actividades a la vez.</p>
-            </div>
+            <span class="pill gold" style="margin:0;white-space:nowrap;">Ninguna pieza funciona sola</span>
         </div>
     </section>
 
-    <!-- 5 · CINCO FUERZAS -->
-    <section class="slide" data-title="Cinco fuerzas" data-presenter="2">
-        <div class="presenter-tag p2">Persona 2</div>
-        <h3>04 · Análisis industrial</h3>
-        <h2 class="reveal">Cinco fuerzas: atractivo moderado del sector</h2>
+    <!-- 5 · CINCO FUERZAS DE PORTER + DATOS DE MERCADO -->
+    <section class="slide" data-title="Cinco fuerzas" data-presenter="2" data-speaker="Persona 2 (Min 5:00 – 7:30)" data-time="2,5 min" data-notes="3. CINCO FUERZAS DE PORTER
+&quot;Analizamos la educación universitaria privada en Administración, en el sur del Perú.
+Compradores: poder medio. Están dispersos y ninguno pesa por sí solo. Pero son sensibles al precio: la cuota de S/ 1,995 equivale a casi el 47 % del ingreso familiar promedio en Arequipa, y antes de matricularse cambiar de universidad cuesta poco.
+Proveedores: poder medio. El proveedor clave son los docentes. Los maestros abundan, pero los doctores son escasos: solo 19,3 % en privadas asociativas. Convenios y simuladores tienen poder bajo porque hay muchas alternativas.
+Sustitutos: amenaza media. Los institutos cobran entre S/ 320 y S/ 540 por cuota, de 2 a 3,7 veces menos que la UCSP, y los bootcamps crecen, sobre todo en marketing digital. Pero no otorgan grado universitario y funcionan como complemento.
+Nuevos entrantes: amenaza moderada. El licenciamiento de SUNEDU, la escasez de docentes con maestría y el tiempo para construir reputación frenan el ingreso. Sí pueden ampliar su oferta las universidades que ya operan.
+Rivalidad: alta. La matrícula en Administración está estancada, con variaciones de -0,71 % y -1,32 % entre 2022 y 2025. Entre estudiantes del interior, UCSM, UCSP y UNSA se reparten el mercado casi parejo: 26,5 %, 23 % y 22,5 %.
+En conclusión, el atractivo es moderado y la UCSP no puede competir solo por precio. Debe competir por diferenciación.&quot;">
+        <div class="presenter-tag p2">Persona 2 · 1/2</div>
+        <h3>04 · Análisis industrial · Cinco fuerzas de Porter</h3>
+        <h2 class="reveal">Atractivo moderado: mercado estancado y alta rivalidad</h2>
         <div class="rule"></div>
+
         <div class="forces stagger">
             <div class="force media" style="--fill:55%;">
                 <div class="name">Compradores</div>
-                <div class="lvl">Medio</div>
+                <div class="lvl">Poder medio</div>
+                <div class="desc">Dispersos, pero sensibles al precio: cuota S/ 1.995 ≈ <strong>47 %</strong> del ingreso familiar en Arequipa. Cambio fácil antes de matricularse.</div>
                 <div class="bar"></div>
             </div>
-            <div class="force media" style="--fill:50%;">
+            <div class="force media" style="--fill:52%;">
                 <div class="name">Proveedores</div>
-                <div class="lvl">Medio</div>
+                <div class="lvl">Poder medio</div>
+                <div class="desc">Maestros abundan, pero <strong>doctores escasos</strong> (19,3 % en asociativas). Convenios y simuladores: poder bajo.</div>
                 <div class="bar"></div>
             </div>
             <div class="force media" style="--fill:48%;">
                 <div class="name">Sustitutos</div>
-                <div class="lvl">Medio</div>
+                <div class="lvl">Amenaza media</div>
+                <div class="desc">Institutos (<strong>S/ 320–540</strong>, 2 a 3,7× menos) y bootcamps (marketing digital). Sin grado universitario: complemento.</div>
                 <div class="bar"></div>
             </div>
             <div class="force moderada" style="--fill:40%;">
                 <div class="name">Nuevos entrantes</div>
                 <div class="lvl">Moderada</div>
+                <div class="desc">Frenados por SUNEDU, escasez de maestros y reputación. Universidades existentes sí pueden ampliar oferta.</div>
                 <div class="bar"></div>
             </div>
-            <div class="force alta" style="--fill:85%;">
+            <div class="force alta" style="--fill:88%;">
                 <div class="name">Rivalidad</div>
                 <div class="lvl">Alta</div>
+                <div class="desc">Matrícula estancada: <strong>−0,71 %</strong> (I) y <strong>−1,32 %</strong> (II) entre 2022 y 2025. Paridad fuerte entre UCSM, UCSP, UNSA, UTP y USMP.</div>
                 <div class="bar"></div>
             </div>
         </div>
-        <div style="margin-top:28px;text-align:center;">
-            <span class="pill terracotta">Conclusión</span>
-            <p style="font-size:1.05rem;margin-top:10px;max-width:60ch;margin-left:auto;margin-right:auto;">
-                El sector es de <strong>atractivo moderado</strong>: la rivalidad es alta y hay muchos sustitutos, pero la diferenciación humanista permite competir fuera del precio.
-            </p>
+
+        <div class="grid-2 stagger" style="margin-top:20px;gap:24px;align-items:stretch;">
+            <div class="card">
+                <h4>Reparto regional · Estudiantes del interior en Arequipa (2025)</h4>
+                <div class="share-bar">
+                    <div class="share-seg" style="width:26.5%;background:#8A7D6F;">UCSM 26,5%</div>
+                    <div class="share-seg" style="width:23%;background:var(--accent);">UCSP 23%</div>
+                    <div class="share-seg" style="width:22.5%;background:#4A3F35;">UNSA 22,5%</div>
+                    <div class="share-seg" style="width:28%;background:#D9CFC2;color:var(--ink);">Otros 28%</div>
+                </div>
+                <p class="small">Fuente: Estudio UCSP / TUNI.pe (Encuentro, 2025) y registros SUNEDU (2022–2025). El 82,9 % de matrícula en Administración es privada.</p>
+            </div>
+            <div class="card dark" style="display:flex;flex-direction:column;justify-content:center;">
+                <h4>Conclusión del sector</h4>
+                <p style="font-size:.9rem;">El atractivo industrial es <strong>moderado</strong>: con demanda estancada y cuotas casi iguales, la UCSP no puede competir solo por precio. Su vía sostenible es la <strong>diferenciación humanista y académica</strong>.</p>
+            </div>
         </div>
     </section>
 
-    <!-- 6 · DATOS DE MERCADO -->
-    <section class="slide" data-title="Datos de mercado" data-presenter="2">
-        <div class="presenter-tag p2">Persona 2</div>
-        <h3>05 · Datos que sustentan el atractivo</h3>
-        <h2 class="reveal">Mercado en contracción, cuotas casi iguales</h2>
+    <!-- 6 · VALUE STICK · RESULTADO (ESTILO DEEPSEEK, FIGURA 12) -->
+    <section class="slide" data-title="Value stick" data-presenter="2" data-speaker="Persona 2 (Min 7:30 – 10:00)" data-time="2,5 min" data-notes="4. VALUE STICK (Figura 12)
+[Comparar los dos value sticks. No explicar cómo se calculó cada componente.]
+&quot;El value stick nos permite ver cuánto valor crea la propuesta y quién se queda con él. Comparamos la estrategia actual con la propuesta, en soles mensuales para los 1,090 alumnos.
+En la estrategia actual, el valor total creado es de S/ 1,147,535 al mes. Como el precio es igual a lo que el estudiante está dispuesto a pagar, todo ese valor queda en la Escuela y el estudiante no recibe excedente.
+En la estrategia propuesta, con más docentes con doctorado, acompañamiento e internacionalización, el valor total creado sube a S/ 1,361,174. Son S/ 213,639 más, un 18,6 %. Los costos casi no cambian: suben apenas unos S/ 4 por alumno.
+Lo importante es cómo se reparte ese valor adicional. Subimos el precio solo S/ 50 por alumno, mucho menos que lo que el estudiante declaró que pagaría. Así, el estudiante captura S/ 163,500 de excedente, cerca del 77 % del valor nuevo. La Escuela también gana: pasa de S/ 1,147,535 a S/ 1,197,674.
+Es decir, no trasladamos todo el aumento al precio, y por eso ambos ganan. Esa es la base para una demanda más estable y menos sensible al precio.
+Como limitación, la encuesta fue pequeña, de 20 estudiantes, por lo que los resultados son indicativos.&quot;">
+        <div class="presenter-tag p2">Persona 2 · 2/2</div>
+        <h3>05 · Value stick · Figura 12 (soles mensuales · 1.090 alumnos)</h3>
+        <h2 class="reveal">Valor total creado: +18,6 % (+S/ 213.639 al mes)</h2>
         <div class="rule"></div>
-        <div class="grid-2">
-            <div class="stagger">
-                <div class="card" style="margin-bottom:12px;">
-                    <h4>Matrícula de pregrado</h4>
-                    <div style="display:flex;align-items:baseline;gap:14px;margin-top:6px;">
-                        <span class="bignum" style="color:var(--red);">−0,71%</span>
-                        <span style="font-size:.8rem;color:var(--ink-soft);">2025-I vs 2024</span>
-                    </div>
-                    <div style="display:flex;align-items:baseline;gap:14px;margin-top:8px;">
-                        <span class="bignum" style="color:var(--red);">−1,32%</span>
-                        <span style="font-size:.8rem;color:var(--ink-soft);">2025-II vs 2024</span>
-                    </div>
-                    <p class="small" style="margin-top:10px;">El mercado no crece: la disputa es por cuota.</p>
-                </div>
-                <div class="card" style="border-left:2px solid var(--p2);">
-                    <h4>Lectura</h4>
-                    <p style="font-size:.85rem;">En un mercado que se contrae, la diferenciación por valor —no por precio— es la única vía para crecer sin erosionar margen.</p>
-                </div>
-            </div>
+
+        <!-- Comparación lado a lado estilo DeepSeek -->
+        <div class="grid-2" style="gap:48px;margin-top:6px;">
+            <!-- Izquierda: Estrategia actual -->
             <div>
-                <span class="pill green">Cuota de mercado · Administración</span>
-                <svg class="market-chart" viewBox="0 0 320 240" style="margin-top:8px;" xmlns="http://www.w3.org/2000/svg">
-                    <line x1="50" y1="200" x2="300" y2="200" stroke="#D9CFC2" stroke-width="0.8"/>
-                    <rect x="62" y="30" width="42" height="170" fill="#8A7D6F" class="bar" rx="1"/>
-                    <text x="83" y="22" class="val" text-anchor="middle">26,5%</text>
-                    <text x="83" y="216" class="lbl" text-anchor="middle">UCSM</text>
-                    <rect x="120" y="45" width="42" height="155" fill="#C06A3E" class="bar" rx="1"/>
-                    <text x="141" y="37" class="val val-hl" text-anchor="middle">23,0%</text>
-                    <text x="141" y="216" class="lbl" text-anchor="middle">UCSP</text>
-                    <rect x="178" y="48" width="42" height="152" fill="#8A7D6F" class="bar" rx="1"/>
-                    <text x="199" y="40" class="val" text-anchor="middle">22,5%</text>
-                    <text x="199" y="216" class="lbl" text-anchor="middle">UNSA</text>
-                    <rect x="236" y="20" width="42" height="180" fill="#D9CFC2" class="bar" rx="1"/>
-                    <text x="257" y="12" class="val" text-anchor="middle">28,0%</text>
-                    <text x="257" y="216" class="lbl" text-anchor="middle">Otros</text>
-                </svg>
-                <p class="small" style="margin-top:8px;">Cuotas casi iguales: la UCSP no es líder por volumen, sino por diferenciación.</p>
-            </div>
-        </div>
-    </section>
-
-        <!-- 7 · VALUE STICK · INSUMOS (actualizado) -->
-    <section class="slide" data-title="Value stick · insumos" data-presenter="2">
-        <div class="presenter-tag p2">Persona 2</div>
-        <h3>06 · Value stick · insumos</h3>
-        <h2 class="reveal">Qué cambia con la propuesta</h2>
-        <div class="rule"></div>
-        <div class="grid-3 stagger" style="margin-top:8px;">
-            <div class="card" style="border-top:3px solid var(--green);">
-                <span class="pill green">WTP (Disposición a pagar)</span>
-                <div style="margin-top:8px;">
-                    <div class="bignum" style="font-size:1.1rem;">S/ 1.545.194,90</div>
-                    <div style="color:var(--accent);font-size:1rem;margin:6px 0;font-weight:700;">↓</div>
-                    <div class="bignum" style="font-size:1.25rem;color:var(--accent);">S/ 1.763.194,90</div>
+                <div class="vs-col-head">
+                    <h4>Estrategia actual</h4>
+                    <div class="vs-total">Valor total creado: S/ 1.147.535,55</div>
                 </div>
-                <p class="small" style="margin-top:10px;">+S/ 218.000 por la formación humanista y el acompañamiento.</p>
-            </div>
-            <div class="card" style="border-top:3px solid var(--accent);">
-                <span class="pill terracotta">Precio</span>
-                <div style="margin-top:8px;">
-                    <div class="bignum" style="font-size:1.1rem;">S/ 1.545.194,90</div>
-                    <div style="color:var(--accent);font-size:1rem;margin:6px 0;font-weight:700;">↓</div>
-                    <div class="bignum" style="font-size:1.25rem;color:var(--accent);">S/ 1.599.694,90</div>
-                </div>
-                <p class="small" style="margin-top:10px;">+S/ 54.500 (3,53%). Incremento de ingresos anuales.</p>
-            </div>
-            <div class="card" style="border-top:3px solid var(--gold);">
-                <span class="pill gold">Costo = WTS</span>
-                <div style="margin-top:8px;">
-                    <div class="bignum" style="font-size:1.1rem;">S/ 397.659,35</div>
-                    <div style="color:var(--accent);font-size:1rem;margin:6px 0;font-weight:700;">↓</div>
-                    <div class="bignum" style="font-size:1.25rem;color:var(--accent);">S/ 402.020,28</div>
-                </div>
-                <p class="small" style="margin-top:10px;">Planilla mensual +S/ 4.361 por docentes con posgrado.</p>
-            </div>
-        </div>
-        <div class="formula" style="margin-top:22px;text-align:center;">
-            La WTP sube más que el precio → el margen se sostiene y el valor creado aumenta.
-        </div>
-    </section>
-
-        <!-- 8 · VALUE STICK · RESULTADO (Replicando Figura 12 con Animación) -->
-    <section class="slide" data-title="Value stick · resultado" data-presenter="2">
-        <div class="presenter-tag p2">Persona 2</div>
-        <h3>07 · Value stick · resultado</h3>
-        <h2 class="reveal">Valor total creado: +18,6%</h2>
-        <div class="rule"></div>
-
-        <div class="grid-2" style="gap:30px; margin-top:10px;">
-            
-            <!-- COLUMNA IZQUIERDA: GRÁFICOS -->
-            <div style="display:flex; justify-content:space-between; gap:15px; padding-right:20px;">
-                
-                <!-- Estrategia Actual -->
-                <div style="flex:1; text-align:center;">
-                    <h4 style="font-size:.75rem; margin-bottom:4px; color:var(--ink);">Estrategia actual</h4>
-                    <p style="font-size:.75rem; font-weight:600; margin-bottom:30px;">Valor total: S/ 1.147.535,55</p>
-                    
-                    <div style="position:relative; height:200px; border-bottom:2px solid var(--ink); margin:0 auto; width:70px;">
-                        <!-- Barra verde (crece desde abajo) -->
-                        <div class="vs-bar-v vs-bar-green" style="height:115px;"></div>
-                        
-                        <!-- Etiquetas Izquierda -->
-                        <div class="vs-label-v" style="bottom:115px;">
-                            <span style="font-weight:700; color:var(--ink);">WTP = Precio</span><br>S/ 1.545.194,90
-                        </div>
-                        <div class="vs-label-v" style="bottom:-30px;">
-                            <span style="font-weight:700; color:var(--ink);">Costo = WTS</span><br>S/ 397.659,35
-                        </div>
-
-                        <!-- Etiquetas Derecha -->
-                        <div class="vs-label-v-right" style="bottom:115px;">
-                            <span style="color:#8A7D6F;">Excedente del consumidor</span><br>S/ 0,00
-                        </div>
-                        <div class="vs-label-v-right" style="bottom:50px;">
-                            <span style="color:#5D9C87;">Excedente para la Escuela</span><br>S/ 1.147.535,55
-                        </div>
+                <div class="vs">
+                    <div class="vs-row">
+                        <span class="vs-label" style="color:var(--green);">WTP</span>
+                        <span class="vs-track"><span class="vs-bar bar-wtp" style="width:88%;"></span></span>
+                        <span class="vs-val" style="color:var(--green);">S/ 1.545.194,90</span>
+                    </div>
+                    <div class="vs-row">
+                        <span class="vs-label" style="color:var(--accent);">Precio</span>
+                        <span class="vs-track"><span class="vs-bar bar-price" style="width:88%;"></span></span>
+                        <span class="vs-val" style="color:var(--accent);">S/ 1.545.194,90</span>
+                    </div>
+                    <div class="vs-row">
+                        <span class="vs-label" style="color:var(--gold);">Costo = WTS</span>
+                        <span class="vs-track"><span class="vs-bar bar-cost" style="width:23%;"></span></span>
+                        <span class="vs-val" style="color:var(--gold);">S/ 397.659,35</span>
                     </div>
                 </div>
+                <p class="vs-note">Excedente del estudiante: <strong>S/ 0,00</strong> · Excedente para la Escuela: <strong>S/ 1.147.535,55</strong></p>
+            </div>
 
-                <!-- Estrategia Propuesta -->
-                <div style="flex:1; text-align:center;">
-                    <h4 style="font-size:.75rem; margin-bottom:4px; color:var(--ink);">Estrategia propuesta</h4>
-                    <p style="font-size:.75rem; font-weight:600; margin-bottom:30px;">Valor total: S/ 1.361.174,62</p>
-                    
-                    <div style="position:relative; height:200px; border-bottom:2px solid var(--ink); margin:0 auto; width:70px;">
-                        <!-- Barra azul (crece desde la altura de la barra verde) -->
-                        <div class="vs-bar-v vs-bar-blue" style="height:20px; bottom:120px;"></div>
-                        <!-- Barra verde -->
-                        <div class="vs-bar-v vs-bar-green" style="height:120px;"></div>
-                        
-                        <!-- Etiquetas Izquierda -->
-                        <div class="vs-label-v" style="bottom:140px;">
-                            <span style="font-weight:700; color:var(--ink);">WTP</span><br>S/ 1.763.194,90
-                        </div>
-                        <div class="vs-label-v" style="bottom:120px;">
-                            <span style="font-weight:700; color:var(--ink);">Precio</span><br>S/ 1.599.694,90
-                        </div>
-                        <div class="vs-label-v" style="bottom:-30px;">
-                            <span style="font-weight:700; color:var(--ink);">Costo = WTS</span><br>S/ 402.020,28
-                        </div>
-
-                        <!-- Etiquetas Derecha -->
-                        <div class="vs-label-v-right" style="bottom:140px;">
-                            <span style="color:#6B8EAF;">Excedente del consumidor</span><br>S/ 163.500,00
-                        </div>
-                        <div class="vs-label-v-right" style="bottom:50px;">
-                            <span style="color:#5D9C87;">Excedente para la Escuela</span><br>S/ 1.197.674,62
-                        </div>
+            <!-- Derecha: Estrategia propuesta -->
+            <div>
+                <div class="vs-col-head">
+                    <h4>Estrategia propuesta</h4>
+                    <div class="vs-total">Valor total creado: <strong>S/ 1.361.174,62</strong></div>
+                </div>
+                <div class="vs">
+                    <div class="vs-row">
+                        <span class="vs-label" style="color:var(--green);">WTP</span>
+                        <span class="vs-track"><span class="vs-bar bar-wtp" style="width:100%;"></span></span>
+                        <span class="vs-val" style="color:var(--green);">S/ 1.763.194,90</span>
+                    </div>
+                    <div class="vs-row">
+                        <span class="vs-label" style="color:var(--accent);">Precio</span>
+                        <span class="vs-track"><span class="vs-bar bar-price" style="width:91%;"></span></span>
+                        <span class="vs-val" style="color:var(--accent);">S/ 1.599.694,90</span>
+                    </div>
+                    <div class="vs-row">
+                        <span class="vs-label" style="color:var(--gold);">Costo = WTS</span>
+                        <span class="vs-track"><span class="vs-bar bar-cost" style="width:23%;"></span></span>
+                        <span class="vs-val" style="color:var(--gold);">S/ 402.020,28</span>
                     </div>
                 </div>
+                <p class="vs-note">Excedente del estudiante: <strong style="color:var(--green);">S/ 163.500,00</strong> · Excedente para la Escuela: <strong>S/ 1.197.674,62</strong></p>
             </div>
+        </div>
 
-            <!-- COLUMNA DERECHA: TARJETAS DE TEXTO -->
-            <div class="stagger" style="display:flex; flex-direction:column; justify-content:center; gap:12px;">
-                <div class="card" style="padding:14px 18px;">
-                    <h4>Actual</h4>
-                    <div class="bignum" style="font-size:1.3rem;">S/ 1.147.535</div>
-                    <p class="small" style="margin-top:4px;">Valor total creado al mes.</p>
-                </div>
-                <div class="card" style="padding:14px 18px;">
-                    <h4>Con la propuesta</h4>
-                    <div class="bignum" style="font-size:1.3rem;color:var(--accent);">S/ 1.361.174</div>
-                    <p class="small" style="margin-top:4px;">+18,6% de valor económico creado.</p>
-                </div>
-                <div class="card dark" style="border-left:2px solid var(--accent); padding:14px 18px;">
-                    <p style="font-size:.78rem;font-family:var(--font-display);font-style:italic; line-height:1.4;">
-                        <strong style="color:var(--gold);">Mensaje:</strong> la diferenciación no se queda en el discurso: se traduce en más valor creado para el estudiante y para la Escuela.
-                    </p>
-                </div>
+        <!-- Cuadrados de lo relevante (estilo DeepSeek) -->
+        <div class="vs-cards grid-3 stagger" style="gap:18px;">
+            <div class="card" style="border-top:2.5px solid var(--green);">
+                <h4>Estudiante captura ~77 % del valor nuevo</h4>
+                <p>Subimos la cuota solo <strong>+S/ 50/alumno</strong> (frente a +S/ 200 de WTP). El estudiante gana <strong>S/ 163.500/mes</strong> en excedente: demanda más estable y menos sensible al precio.</p>
             </div>
-
+            <div class="card" style="border-top:2.5px solid var(--accent);">
+                <h4>La Escuela gana +S/ 50.139 / mes</h4>
+                <p>El excedente pasa de S/ 1.147.536 a <strong>S/ 1.197.675</strong>. Los costos docentes apenas suben <strong>~S/ 4 por alumno</strong> (+S/ 4.361/mes): ambos lados ganan.</p>
+            </div>
+            <div class="card dark">
+                <h4>Limitación metodológica</h4>
+                <p>Encuesta exploratoria a <strong>20 estudiantes</strong> (Anexo 1, P12 y P13). Los montos representan el escenario modal y son <strong>indicativos</strong>.</p>
+            </div>
         </div>
     </section>
 
-    <!-- 9 · RECURSOS Y CINCO PRUEBAS -->
-    <section class="slide" data-title="Recursos y pruebas" data-presenter="3">
-        <div class="presenter-tag p3">Persona 3</div>
-        <h3>08 · Recursos y cinco pruebas</h3>
-        <h2 class="reveal">R1 + R2: los recursos que sostienen la ventaja</h2>
+    <!-- 7 · RECURSOS Y CAPACIDADES -->
+    <section class="slide" data-title="Recursos y capacidades" data-presenter="3" data-speaker="Persona 3 (Min 10:00 – 11:30)" data-time="1,5 min" data-notes="5. RECURSOS Y CAPACIDADES (Collis y Montgomery)
+&quot;Evaluamos los recursos de la Escuela con las cinco pruebas de Collis y Montgomery. El resultado: la identidad católica junto con el diseño curricular humanista es el recurso que realmente sostiene la ventaja. La UCSM comparte la identidad pero solo tiene 11,3 % de cursos humanistas, y los demás no tienen ni una cosa ni la otra. Kaman, la red de convenios y la plana docente cumplen parcialmente. La acreditación ACBSP y los simuladores son paridad.
+Pero de nada sirve que un recurso pase las pruebas si no se convierte en capacidades. Lo que importa es cómo San Pablo los usa. Identificamos cinco capacidades:
+Formar con base humanista: combina identidad, diseño curricular y plana docente.
+Formar emprendedores: junta Kaman, simuladores, investigación y docentes.
+Acompañar de forma personalizada: se apoya en los docentes, los grupos pequeños y el soporte psicopedagógico.
+Seleccionar y retener docentes con perfil humanista: une la identidad con la plana docente.
+Internacionalizar la formación: usa la red de convenios y la elegibilidad ACBSP.
+Aquí hay una brecha honesta: el acompañamiento aún no tiene un recurso estratégico propio, y es donde hay que reforzar.&quot;">
+        <div class="presenter-tag p3">Persona 3 · 1/3</div>
+        <h3>06 · Recursos y capacidades · Collis y Montgomery</h3>
+        <h2 class="reveal">R1 + R2 sostienen la ventaja; cinco capacidades la activan</h2>
         <div class="rule"></div>
-        <div class="grid-2">
+        <div class="grid-2" style="gap:28px;align-items:start;">
             <div class="stagger">
+                <span class="pill plum">Evaluación de recursos · Tabla 14</span>
                 <table>
-                    <thead><tr><th>Recurso</th><th>Evaluación</th></tr></thead>
+                    <thead><tr><th>Recurso institucional</th><th>Evaluación (5 pruebas)</th></tr></thead>
                     <tbody>
-                        <tr style="background:rgba(192,106,62,.08);"><td><strong>R1 · Identidad católica</strong></td><td><span class="pill terracotta" style="margin:0;">Estratégico</span></td></tr>
-                        <tr style="background:rgba(192,106,62,.08);"><td><strong>R2 · Diseño curricular humanista</strong></td><td><span class="pill terracotta" style="margin:0;">Estratégico</span></td></tr>
-                        <tr><td>R3 · Docentes con posgrado y perfil humanista</td><td><span class="pill gold" style="margin:0;">Parcial</span></td></tr>
-                        <tr><td>R4 · Acompañamiento personalizado</td><td><span class="pill gold" style="margin:0;">Parcial</span></td></tr>
-                        <tr><td>R5 · Incubadora Kaman</td><td><span class="pill gold" style="margin:0;">Parcial</span></td></tr>
-                        <tr><td>R6 · Red internacional y convenios</td><td><span class="pill" style="margin:0;">Paridad</span></td></tr>
-                        <tr><td>R7 · Simuladores de negocio</td><td><span class="pill" style="margin:0;">Paridad</span></td></tr>
-                        <tr><td>R8 · Tutorías y soporte psicopedagógico</td><td><span class="pill" style="margin:0;">Paridad</span></td></tr>
+                        <tr style="background:rgba(192,106,62,.09);"><td><strong>R1 · Identidad católica y marca</strong></td><td><span class="pill terracotta" style="margin:0;">Estratégico (+R2)</span></td></tr>
+                        <tr style="background:rgba(192,106,62,.09);"><td><strong>R2 · Diseño curricular humanista (28,57%)</strong></td><td><span class="pill terracotta" style="margin:0;">Estratégico (+R1)</span></td></tr>
+                        <tr><td>R3 · Incubadora Kaman</td><td><span class="pill gold" style="margin:0;">Parcial · reforzar</span></td></tr>
+                        <tr><td>R4 · Red de convenios (+80 univ.)</td><td><span class="pill gold" style="margin:0;">Parcial · reenfocar</span></td></tr>
+                        <tr><td>R8 · Plana docente (capital humano)</td><td><span class="pill gold" style="margin:0;">Parcial · potenciar</span></td></tr>
+                        <tr><td>R5 · Elegibilidad ACBSP</td><td><span class="pill" style="margin:0;">Paridad</span></td></tr>
+                        <tr><td>R6 · Simuladores (CompanyGame)</td><td><span class="pill" style="margin:0;">Paridad</span></td></tr>
+                        <tr><td>R7 · Centro CEE</td><td><span class="pill" style="margin:0;">Sin dato verificable</span></td></tr>
                     </tbody>
                 </table>
+                <p class="small" style="margin-top:8px;">UCSM comparte identidad pero tiene 11,3 % de humanidades; los demás no tienen ninguna de las dos.</p>
             </div>
-            <div style="display:flex;flex-direction:column;justify-content:center;">
-                <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="160" cy="120" r="105" fill="none" stroke="#D9CFC2" stroke-width="1"/>
-                    <circle cx="160" cy="120" r="75" fill="none" stroke="#D9CFC2" stroke-width="1"/>
-                    <circle cx="160" cy="120" r="45" fill="none" stroke="#D9CFC2" stroke-width="1"/>
-                    <circle cx="160" cy="120" r="30" fill="#C06A3E"/>
-                    <text x="160" y="118" text-anchor="middle" font-family="Georgia" font-size="10" fill="#F7F3ED" font-weight="700">R1 + R2</text>
-                    <text x="160" y="130" text-anchor="middle" font-family="Inter" font-size="7" fill="#F7F3ED">ventaja</text>
-                    <text x="160" y="52" text-anchor="middle" font-family="Inter" font-size="8" fill="#8A7D6F" font-weight="600">ESTRATÉGICO</text>
-                    <text x="160" y="195" text-anchor="middle" font-family="Inter" font-size="8" fill="#8A7D6F" font-weight="600">PARCIAL</text>
-                    <text x="160" y="232" text-anchor="middle" font-family="Inter" font-size="8" fill="#8A7D6F" font-weight="600">PARIDAD</text>
-                </svg>
-                <p class="small" style="text-align:center;margin-top:8px;">Solo R1 y R2 pasan las cinco pruebas: son valiosos, raros, difíciles de imitar y están organizados para sostener la ventaja.</p>
+
+            <div class="stagger" style="display:flex;flex-direction:column;gap:9px;">
+                <span class="pill terracotta" style="align-self:flex-start;margin-bottom:2px;">Cinco capacidades organizacionales</span>
+                <div class="card" style="padding:10px 14px;border-left:2.5px solid var(--accent);">
+                    <p><strong>C1 · Formar con base humanista:</strong> combina R1 + R2 + R8.</p>
+                </div>
+                <div class="card" style="padding:10px 14px;border-left:2.5px solid var(--ink);">
+                    <p><strong>C2 · Formar emprendedores:</strong> integra Kaman (R3), simuladores (R6), CEE (R7) y docentes (R8).</p>
+                </div>
+                <div class="card" style="padding:10px 14px;border-left:2.5px solid var(--red);background:#F4E8E6;">
+                    <p><strong style="color:var(--red);">C3 · Acompañar de forma personalizada:</strong> docentes (R8), grupos ≤ 21 y soporte psicopedagógico. <strong>Brecha honesta:</strong> aún no tiene un recurso estratégico propio; es prioridad a reforzar.</p>
+                </div>
+                <div class="card" style="padding:10px 14px;border-left:2.5px solid var(--ink);">
+                    <p><strong>C4 · Seleccionar y retener docentes humanistas:</strong> une R1 + R8.</p>
+                </div>
+                <div class="card" style="padding:10px 14px;border-left:2.5px solid var(--ink);">
+                    <p><strong>C5 · Internacionalizar la formación:</strong> articula convenios (R4) y elegibilidad ACBSP (R5).</p>
+                </div>
             </div>
         </div>
     </section>
 
-       <!-- 10 · WACC, ROIC y EVA (corregido con data del Excel y Tabla 20) -->
-    <section class="slide" data-title="WACC, ROIC y EVA" data-presenter="3">
-        <div class="presenter-tag p3">Persona 3</div>
-        <h3>09 · Validación económica</h3>
-        <h2 class="reveal">La estrategia crea valor económico: EVA sube de 0,14% a 0,55%</h2>
+    <!-- 8 · ROIC, WACC Y EVA -->
+    <section class="slide" data-title="ROIC, WACC y EVA" data-presenter="3" data-speaker="Persona 3 (Min 11:30 – 13:00)" data-time="1,5 min" data-notes="6. ROIC, WACC Y EVA
+&quot;La pregunta de fondo es si la propuesta genera valor económico.
+El costo promedio ponderado de capital, el WACC, es de 11,14 %. Es el retorno mínimo que exigen quienes financian la universidad.
+Hoy, el ROIC es de 11,27 %. Supera al WACC, pero por muy poco: la Escuela apenas cubre su costo de capital. Con la propuesta, el ROIC sube a 11,69 %.
+La diferencia entre ROIC y WACC es el EVA. Pasa de 0,13 puntos porcentuales a 0,55: más de cuatro veces el valor económico que se genera hoy.
+La conclusión: sí, la propuesta genera valor. No solo cubre su costo de capital, sino que lo supera con más holgura.&quot;">
+        <div class="presenter-tag p3">Persona 3 · 2/3</div>
+        <h3>07 · Validación económica · ROIC, WACC y EVA</h3>
+        <h2 class="reveal">La estrategia multiplica por más de 4× el valor económico</h2>
         <div class="rule"></div>
 
-        <div class="grid-2" style="gap:26px;">
-            <!-- WACC breakdown -->
-            <div>
-                <span class="pill plum">WACC · 11,14%</span>
-                <table class="wacc-table">
-                    <tr><td>Tasa Libre de Riesgo (Rf)</td><td>2,844%</td></tr>
-                    <tr><td>Prima de Riesgo País (Rp)</td><td>6,180%</td></tr>
-                    <tr><td>Rentabilidad de Mercado (Rm = Rf + Rp)</td><td>9,024%</td></tr>
-                    <tr><td>Beta sector educativo (Damodaran)</td><td>0,8117</td></tr>
-                    <tr><td>Tasa impositiva (t) · Art. 19 Constitución</td><td>0%</td></tr>
-                    <tr><td>Tasa de interés activa (i, SBS)</td><td>17,16%</td></tr>
-                    <tr><td>Deuda financiera (D)</td><td>S/ 58.578.680</td></tr>
-                    <tr><td>Patrimonio (E)</td><td>S/ 107.729.426</td></tr>
-                    <tr><td>D / (D+E)</td><td>35,22%</td></tr>
-                    <tr><td>E / (E+D)</td><td>64,78%</td></tr>
-                    <tr><td>Ke = Rf + (Rm − Rf) × β</td><td>7,861%</td></tr>
-                    <tr><td>Kd = i × (1 − t)</td><td>17,160%</td></tr>
-                    <tr class="hl-row"><td>WACC = Kd × (D/(D+E)) + Ke × (E/(E+D))</td><td>11,14%</td></tr>
-                </table>
+        <div class="grid-2" style="gap:34px;align-items:center;margin-top:8px;">
+            <!-- Izquierda: Gráfico limpio ROIC vs WACC -->
+            <div class="card" style="padding:22px 24px;">
+                <span class="pill plum">Rentabilidad frente a costo de capital</span>
+                <svg class="roic-chart" viewBox="0 0 480 295" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;margin-top:6px;">
+                    <!-- Ejes (escala 10,6% = y 250; 12,0% = y 40 -> 150px por 1%) -->
+                    <line x1="58" y1="35" x2="58" y2="250" stroke="#8A7D6F" stroke-width="1"/>
+                    <line x1="58" y1="250" x2="455" y2="250" stroke="#2B2118" stroke-width="1.2"/>
+
+                    <text x="50" y="254" text-anchor="end" font-family="Inter" font-size="10" fill="#8A7D6F">10,6%</text>
+                    <line x1="58" y1="190" x2="455" y2="190" stroke="#D9CFC2" stroke-width="0.6" stroke-dasharray="2,3"/>
+                    <text x="50" y="194" text-anchor="end" font-family="Inter" font-size="10" fill="#8A7D6F">11,0%</text>
+                    <line x1="58" y1="115" x2="455" y2="115" stroke="#D9CFC2" stroke-width="0.6" stroke-dasharray="2,3"/>
+                    <text x="50" y="119" text-anchor="end" font-family="Inter" font-size="10" fill="#8A7D6F">11,5%</text>
+                    <line x1="58" y1="40" x2="455" y2="40" stroke="#D9CFC2" stroke-width="0.6" stroke-dasharray="2,3"/>
+                    <text x="50" y="44" text-anchor="end" font-family="Inter" font-size="10" fill="#8A7D6F">12,0%</text>
+
+                    <!-- Barra ROIC Actual: 11,27% -> y = 250 - 0.67*150 = 149.5, h = 100.5 -->
+                    <rect x="115" y="149.5" width="94" height="100.5" fill="#8A7D6F" class="bar-v b1" rx="1"/>
+                    <text x="162" y="140" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#2B2118">11,27%</text>
+                    <text x="162" y="272" text-anchor="middle" font-family="Inter" font-size="11" font-weight="600" fill="#4A3F35">ROIC actual</text>
+
+                    <!-- Barra ROIC Propuesto: 11,69% -> y = 250 - 1.09*150 = 86.5, h = 163.5 -->
+                    <rect x="275" y="86.5" width="94" height="163.5" fill="#4A6B57" class="bar-v b2" rx="1"/>
+                    <text x="322" y="76" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#4A6B57">11,69%</text>
+                    <text x="322" y="272" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#4A6B57">ROIC propuesto</text>
+
+                    <!-- Línea WACC: 11,14% -> y = 250 - 0.54*150 = 169 -->
+                    <line x1="58" y1="169" x2="455" y2="169" stroke="#C06A3E" stroke-width="2" stroke-dasharray="6,4"/>
+                    <rect x="378" y="176" width="82" height="22" fill="#F7F3ED" stroke="#C06A3E" stroke-width="1"/>
+                    <text x="419" y="191" text-anchor="middle" font-family="Inter" font-size="9.5" font-weight="700" fill="#C06A3E">WACC 11,14%</text>
+
+                    <!-- Etiquetas EVA -->
+                    <text x="217" y="162" font-family="Inter" font-size="9.5" font-weight="700" fill="#9E4F2A">+0,13 pp</text>
+                    <rect x="378" y="114" width="82" height="32" fill="#4A6B57" rx="1"/>
+                    <text x="419" y="128" text-anchor="middle" font-family="Inter" font-size="10" font-weight="700" fill="#F7F3ED">EVA +0,55 pp</text>
+                    <text x="419" y="140" text-anchor="middle" font-family="Inter" font-size="8.5" fill="#EDE6DA">(&gt; 4× actual)</text>
+                </svg>
+                <p class="small" style="margin-top:6px;">Estados Financieros UCSP 2025 · Impuesto 0 % (Art. 19 CPP) · WACC constante (11,14 %).</p>
             </div>
 
-            <!-- ROIC + EVA -->
-            <div class="stagger">
-                <div class="grid-2" style="gap:12px;">
-                    <div class="kpi">
-                        <div class="kpi-label">ROIC actual</div>
-                        <div class="kpi-value">11,27%</div>
-                        <p class="small" style="margin-top:6px;">NOPAT S/ 14.736.714</p>
-                    </div>
-                    <div class="kpi positive">
-                        <div class="kpi-label">ROIC propuesto</div>
-                        <div class="kpi-value">11,69%</div>
-                        <p class="small" style="margin-top:6px;">NOPAT S/ 15.202.982</p>
-                    </div>
+            <!-- Derecha: KPIs y mensaje -->
+            <div class="stagger" style="display:flex;flex-direction:column;gap:14px;">
+                <div class="kpi accent-top">
+                    <div class="kpi-label">Costo promedio ponderado de capital (WACC)</div>
+                    <div class="kpi-value">11,14 %</div>
+                    <p class="small" style="margin-top:4px;">Retorno mínimo exigido por quienes financian la universidad.</p>
                 </div>
 
-                <div class="card" style="margin-top:14px;padding:12px 14px;">
-                    <h4 style="margin-bottom:6px;">Cálculo del ROIC</h4>
-                    <table style="font-size:.7rem;">
-                        <tr><td>EBIT actual</td><td class="num">S/ 14.736.714,00</td></tr>
-                        <tr><td>+ Incremento neto EBIT (propuesta)</td><td class="num">S/ 466.268,10</td></tr>
-                        <tr><td><strong>NOPAT propuesto</strong></td><td class="num hl"><strong>S/ 15.202.982,10</strong></td></tr>
-                        <tr><td>Capital invertido actual</td><td class="num">S/ 130.731.344,00</td></tr>
-                        <tr><td>+ Inversión requerida propuesta</td><td class="num">S/ 71.796,74</td></tr>
-                        <tr><td><strong>Capital invertido propuesto</strong></td><td class="num hl"><strong>S/ 130.803.140,74</strong></td></tr>
-                    </table>
-                </div>
-
-                <div class="grid-2" style="gap:12px;margin-top:14px;">
+                <div class="grid-2" style="gap:14px;">
                     <div class="kpi">
                         <div class="kpi-label">EVA actual</div>
-                        <div class="kpi-value">0,14%</div>
-                        <p class="small" style="margin-top:6px;">11,27% − 11,14%</p>
+                        <div class="kpi-value">+0,13 pp</div>
+                        <p class="small" style="margin-top:4px;">11,27 % − 11,14 %</p>
                     </div>
                     <div class="kpi positive">
                         <div class="kpi-label">EVA propuesto</div>
-                        <div class="kpi-value">0,55%</div>
-                        <p class="small" style="margin-top:6px;">11,69% − 11,14%</p>
+                        <div class="kpi-value">+0,55 pp</div>
+                        <p class="small" style="margin-top:4px;">11,69 % − 11,14 %</p>
                     </div>
                 </div>
 
-                <div class="card dark" style="margin-top:12px;padding:12px 14px;">
-                    <p style="font-size:.78rem;font-family:var(--font-display);font-style:italic;">
-                        <strong style="color:var(--gold);">Lectura:</strong> el ROIC supera al WACC en ambos escenarios, y la mejora de <strong>+0,41 pp</strong> en el EVA confirma que la estrategia crea valor económico.
+                <div class="card dark" style="padding:18px 20px;">
+                    <h4>Lectura económica</h4>
+                    <p style="font-size:.88rem;font-family:var(--font-display);font-style:italic;">
+                        Hoy la Escuela apenas cubre su costo de capital. Con la propuesta, no solo lo cubre: lo supera con holgura y genera <strong>más de cuatro veces</strong> el valor económico actual.
                     </p>
                 </div>
             </div>
         </div>
-
-        <p class="small" style="margin-top:10px;text-align:center;">Cifras construidas bottom-up. Los valores de ROIC y EVA propuestos se alinean con la Tabla 20 del informe final.</p>
     </section>
 
-    <!-- 11 · MAPA ESTRATÉGICO (5 niveles, ciclo de refuerzo) -->
-    <section class="slide" data-title="Mapa estratégico" data-presenter="3">
-        <div class="presenter-tag p3">Persona 3</div>
-        <h3>10 · Mapa estratégico</h3>
-        <h2 class="reveal">Causa-efecto en ciclo de refuerzo</h2>
+    <!-- 9 · MAPA ESTRATÉGICO, BSC Y CIERRE (FIGURA 13) -->
+    <section class="slide" data-title="Mapa estratégico y BSC" data-presenter="3" data-speaker="Persona 3 (Min 13:00 – 15:00)" data-time="2 min" data-notes="7. MAPA ESTRATÉGICO, BSC E IMPACTO INTEGRADO (Figura 13)
+[Mencionar solo 4 o 5 indicadores.]
+&quot;El mapa estratégico muestra cómo llegamos a ser la primera opción. Se lee de abajo hacia arriba, en cuatro niveles.
+En la base, la capacidad organizacional: la comunidad docente humanista, la identidad y el diseño curricular, el equipo de acompañamiento y la red de convenios.
+Esa base sostiene los procesos internos: formación humanista, acompañamiento, selección exigente de docentes, internacionalización y aprendizaje práctico.
+Estos procesos producen lo que percibe el estudiante y la sociedad: que el postulante reconozca el atributo humanista, que el estudiante permanezca y que el egresado lidere y emprenda.
+Eso se traduce en finanzas: demanda estable y excedentes que se reinvierten en la misma base. Así se cierra un ciclo de refuerzo.
+Para saber si funciona, seguimos pocos indicadores clave:
+Ser primera opción del sur en 2030, que es el objetivo central.
+Que al menos 30 % de postulantes reconozca lo humanista como atributo principal.
+Máximo 21 alumnos por clase.
+Al menos 22 % de docentes con doctorado.
+Retención de 85 % anual.
+Para cerrar: la UCSP no necesita ganar por volumen ni por precio. Su camino es ser la opción humanista y exigente para quien busca formarse como persona y como gestor, y las cifras muestran que además crea valor. Muchas gracias, quedamos atentos a sus preguntas.&quot;">
+        <div class="presenter-tag p3">Persona 3 · 3/3</div>
+        <h3>08 · Mapa estratégico y BSC · Figura 13</h3>
+        <h2 class="reveal">Causa-efecto de abajo hacia arriba y cinco indicadores clave</h2>
         <div class="rule"></div>
 
-        <div class="cycle5">
-            <!-- Finanzas arriba -->
-            <div class="cycle-row">
-                <div class="cycle-label">Finanzas (aporte)</div>
-                <div class="cycle-content">
-                    <span class="cycle-pill">Sostener a la universidad (excedentes)</span>
-                    <span class="cycle-pill">Reinvertir en becas, investigación e infraestructura</span>
+        <div class="grid-2" style="grid-template-columns:1.45fr 1fr;gap:26px;align-items:start;">
+            <!-- Izquierda: Mapa de 4 niveles + ciclo de refuerzo -->
+            <div>
+                <div class="cycle4">
+                    <div class="cycle-row">
+                        <div class="cycle-label">4 · Finanzas</div>
+                        <div class="cycle-content">
+                            <span class="cycle-pill">Demanda estable</span>
+                            <span class="cycle-pill">Cubrir costo con la cuota</span>
+                            <span class="cycle-pill">Excedentes reinvertidos en la base</span>
+                        </div>
+                    </div>
+                    <div class="cycle-arrows">▲</div>
+                    <div class="cycle-row">
+                        <div class="cycle-label p3">3 · Estudiantes y sociedad</div>
+                        <div class="cycle-content">
+                            <span class="cycle-pill">Atributo humanista reconocido</span>
+                            <span class="cycle-pill">Permanencia</span>
+                            <span class="cycle-pill">Exigencia y prestigio</span>
+                            <span class="cycle-pill">Egresados que lideran y emprenden</span>
+                        </div>
+                    </div>
+                    <div class="cycle-arrows">▲</div>
+                    <div class="cycle-row">
+                        <div class="cycle-label p2">2 · Procesos internos</div>
+                        <div class="cycle-content">
+                            <span class="cycle-pill">Formación humanista (28,57%)</span>
+                            <span class="cycle-pill">Acompañamiento (≤ 21)</span>
+                            <span class="cycle-pill">Selección docente</span>
+                            <span class="cycle-pill">Internacionalización</span>
+                            <span class="cycle-pill">Aprendizaje práctico</span>
+                        </div>
+                    </div>
+                    <div class="cycle-arrows">▲</div>
+                    <div class="cycle-row">
+                        <div class="cycle-label p1">1 · Capacidad (base)</div>
+                        <div class="cycle-content">
+                            <span class="cycle-pill">Comunidad docente humanista</span>
+                            <span class="cycle-pill">Identidad y currículo</span>
+                            <span class="cycle-pill">Equipo de acompañamiento</span>
+                            <span class="cycle-pill">Red de convenios y ecosistema</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="loop-note">
+                    ↻ <strong>Ciclo de refuerzo:</strong> los excedentes financieros se reinvierten en la base organizacional, cerrando el círculo virtuoso.
                 </div>
             </div>
-            <div class="cycle-arrows big">▲</div>
 
-            <!-- Estudiantes y sociedad -->
-            <div class="cycle-row">
-                <div class="cycle-label p3">Estudiantes y sociedad</div>
-                <div class="cycle-content">
-                    <span class="cycle-pill">Atributo humanista reconocido</span>
-                    <span class="cycle-pill">Estudiantes acompañados</span>
-                    <span class="cycle-pill">Exigencia y prestigio</span>
-                    <span class="cycle-pill">Egresados con visión global</span>
-                    <span class="cycle-pill">Egresados que lideran y emprenden</span>
+            <!-- Derecha: 5 KPIs del BSC -->
+            <div class="stagger" style="display:flex;flex-direction:column;gap:9px;">
+                <span class="pill terracotta" style="align-self:flex-start;margin-bottom:2px;">5 indicadores clave · BSC</span>
+                <div class="goal-row">
+                    <div class="g-num">1.ª opc.</div>
+                    <div class="g-label"><strong>Primera opción</strong> de negocios del sur al 2030</div>
                 </div>
-            </div>
-            <div class="cycle-arrows big">▲</div>
-
-            <!-- Procesos internos -->
-            <div class="cycle-row">
-                <div class="cycle-label p2">Procesos internos</div>
-                <div class="cycle-content">
-                    <span class="cycle-pill">Formación humanista e integral (28,57%)</span>
-                    <span class="cycle-pill">Acompañamiento (≤ 21 por clase)</span>
-                    <span class="cycle-pill">Selección exigente de docentes</span>
-                    <span class="cycle-pill">Ruta de internacionalización + ACBSP</span>
-                    <span class="cycle-pill">Aprendizaje práctico (Kaman, CEE, simuladores)</span>
+                <div class="goal-row">
+                    <div class="g-num">≥ 30 %</div>
+                    <div class="g-label">Postulantes que reconocen <strong>lo humanista</strong> como atributo principal</div>
                 </div>
-            </div>
-            <div class="cycle-arrows big">▲</div>
-
-            <!-- Capacidad organizacional -->
-            <div class="cycle-row">
-                <div class="cycle-label">Capacidad organizacional</div>
-                <div class="cycle-content">
-                    <span class="cycle-pill">Identidad y diseño curricular</span>
-                    <span class="cycle-pill">Comunidad docente humanista</span>
-                    <span class="cycle-pill">Equipo de acompañamiento</span>
-                    <span class="cycle-pill">Red de convenios + ACBSP</span>
-                    <span class="cycle-pill">Ecosistema de desarrollo profesional</span>
+                <div class="goal-row">
+                    <div class="g-num">≤ 21</div>
+                    <div class="g-label"><strong>Alumnos máximo</strong> por clase</div>
                 </div>
-            </div>
-            <div class="cycle-arrows">▲</div>
-
-            <!-- Finanzas abajo (base) -->
-            <div class="cycle-row">
-                <div class="cycle-label">Finanzas (base)</div>
-                <div class="cycle-content">
-                    <span class="cycle-pill">Cubrir el costo con la cuota (sin economía de escala)</span>
-                    <span class="cycle-pill">Priorizar inversión en docentes y vínculos internacionales</span>
+                <div class="goal-row">
+                    <div class="g-num">≥ 22 %</div>
+                    <div class="g-label"><strong>Docentes con doctorado</strong> (29 de 131 = 22,1 %)</div>
+                </div>
+                <div class="goal-row g-green">
+                    <div class="g-num">85 %</div>
+                    <div class="g-label"><strong>Retención anual</strong> de estudiantes</div>
                 </div>
             </div>
         </div>
 
-        <div class="loop-note">
-            ↻ <strong>Ciclo de refuerzo:</strong> los excedentes de la base financiera se reinvierten en las capacidades organizacionales, cerrando el círculo virtuoso. Si falla la base, falla toda la cadena.
-        </div>
-    </section>
-
-    <!-- 12 · BSC Y CIERRE -->
-    <section class="slide" data-title="BSC y cierre" data-presenter="3">
-        <div class="presenter-tag p3">Persona 3</div>
-        <h3>11 · Metas y conclusión</h3>
-        <h2 class="reveal">Cuatro metas medibles al 2030</h2>
-        <div class="rule"></div>
-        <div class="grid-4 stagger" style="margin-top:10px;">
-            <div class="goal">
-                <span class="g-tag">Procesos</span>
-                <div class="g-num">21</div>
-                <div class="g-label">alumnos máximo por clase</div>
-            </div>
-            <div class="goal">
-                <span class="g-tag">Aprendizaje</span>
-                <div class="g-num">≥ 22%</div>
-                <div class="g-label">de docentes con doctorado</div>
-            </div>
-            <div class="goal">
-                <span class="g-tag">Cliente</span>
-                <div class="g-num">≥ 85%</div>
-                <div class="g-label">de retención de 1.º a 2.º año</div>
-            </div>
-            <div class="goal">
-                <span class="g-tag">Cliente</span>
-                <div class="g-num">≥ 30%</div>
-                <div class="g-label">de postulantes que reconocen lo humanista</div>
-            </div>
-        </div>
         <div class="closing-phrase">
-            «La Escuela no compite por precio ni por volumen, sino por una <em>formación humanista diferenciada</em>, y la estrategia <em>crea valor económico</em>.»
+            «La UCSP no necesita ganar por volumen ni por precio: su camino es ser la opción <em>humanista y exigente</em>, y las cifras muestran que además <em>crea valor económico</em>.»
         </div>
-        <p class="small" style="text-align:center;margin-top:18px;">Gracias · Grupo 7 · Planeamiento Estratégico · UCSP 2026-2</p>
+    </section>
+
+    <!-- 10 · ANEXO TÉCNICO (RESPALDO Q&A) -->
+    <section class="slide" data-title="Anexo Q&A" data-presenter="3" data-speaker="Anexo · Respaldo Q&A" data-time="Preguntas" data-notes="RESPALDO PARA PREGUNTAS DEL JURADO
+• WACC y ROIC: CAPM con Rf 2,844 %, Rp 6,18 %, Beta 0,8117 (Ke 7,861 %), Kd 17,16 % (SBS), t = 0 % (Art. 19 CPP). ROIC = NOPAT / Capital Invertido.
+• WTP: Encuesta a 20 estudiantes (Anexo 1, preguntas 12 y 13).
+• Incoherencias corregidas del PDF: EVA actual es 0,13 pp (11,27 % − 11,14 %) frente a 0,14 % en Tabla 20; NOPAT/ROIC propuesto varía entre Tabla 20 (11,69 %), Tablas 17 y 19 (S/ 15,20 M → 11,62 %) y texto p. 30 (S/ 15,04 M → 11,50 %).">
+        <div class="presenter-tag">Anexo · Q&amp;A</div>
+        <h3>Anexo técnico · respaldo para preguntas</h3>
+        <h2 class="reveal">Detalle metodológico: WACC, WTP y conciliación de cifras</h2>
+        <div class="rule"></div>
+
+        <div class="grid-3 stagger" style="gap:18px;align-items:stretch;">
+            <!-- Col 1: WACC -->
+            <div class="card">
+                <h4>1 · Cálculo WACC (11,14 %) y ROIC</h4>
+                <table class="wacc-table">
+                    <tr><td>Tasa Libre de Riesgo (Rf, MEF)</td><td>2,844%</td></tr>
+                    <tr><td>Prima Riesgo País (Rp, Damodaran)</td><td>6,180%</td></tr>
+                    <tr><td>Rentabilidad Mercado (Rm)</td><td>9,024%</td></tr>
+                    <tr><td>Beta educación (Damodaran)</td><td>0,8117</td></tr>
+                    <tr><td>Impuestos (t) · Art. 19 CPP</td><td>0%</td></tr>
+                    <tr><td>Tasa activa (i, SBS) = Kd</td><td>17,160%</td></tr>
+                    <tr><td>Ke = Rf + (Rm − Rf) × β</td><td>7,861%</td></tr>
+                    <tr><td>Peso Deuda D / (D+E)</td><td>35,22%</td></tr>
+                    <tr><td>Peso Patrimonio E / (D+E)</td><td>64,78%</td></tr>
+                    <tr class="hl-row"><td>WACC</td><td>11,14%</td></tr>
+                    <tr><td>NOPAT / Capital Inv. actual</td><td>14,74M / 130,73M</td></tr>
+                    <tr class="hl-row"><td>ROIC actual</td><td>11,27%</td></tr>
+                </table>
+            </div>
+
+            <!-- Col 2: WTP -->
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+                <div>
+                    <h4>2 · Origen del WTP (Anexo 1 · n = 20)</h4>
+                    <p style="margin-bottom:10px;">Estimado con la respuesta modal sobre la cuota mensual promedio actual (<strong>S/ 1.417,61</strong>):</p>
+                    <div style="border-left:2px solid var(--muted);padding-left:10px;margin-bottom:12px;">
+                        <p><strong>P12 · Propuesta actual:</strong><br>60 % (12) paga S/ 0 adicional <em>(moda)</em>; 25 % hasta +S/ 100; 15 % entre S/ 101 y 200.</p>
+                    </div>
+                    <div style="border-left:2px solid var(--green);padding-left:10px;">
+                        <p><strong>P13 · Propuesta planteada:</strong><br>40 % (8) paga hasta <strong>+S/ 200</strong> <em>(moda → S/ 1.617,61)</em>; 30 % hasta +S/ 100; 30 % S/ 0.</p>
+                    </div>
+                </div>
+                <p class="small" style="border-top:1px solid var(--line);padding-top:8px;">Planilla propuesta: 16 TC + 13 TP con doctorado (29/131 = 22,1 %); costo mensual sube de S/ 397.659 a S/ 402.020.</p>
+            </div>
+
+            <!-- Col 3: Conciliación -->
+            <div class="card dark" style="display:flex;flex-direction:column;justify-content:space-between;">
+                <div>
+                    <h4>3 · Conciliación numérica del informe</h4>
+                    <p style="margin-bottom:10px;"><strong>EVA actual:</strong> 11,27 % − 11,14 % = <strong>0,13 pp</strong> (la Tabla 20 mostraba 0,14 % por redondeo).</p>
+                    <p style="margin-bottom:8px;"><strong>Variantes de ROIC propuesto en el PDF:</strong></p>
+                    <p style="font-size:.78rem;line-height:1.55;">
+                        • Tabla 20 (expuesto): <strong>11,69 %</strong> → EVA <strong>0,55 pp</strong><br>
+                        • Tablas 17 y 19 (NOPAT S/ 15,20 M): <strong>11,62 %</strong> → EVA <strong>0,48 pp</strong><br>
+                        • Texto p. 30 (NOPAT S/ 15,04 M): <strong>11,50 %</strong> → EVA <strong>0,36 pp</strong>
+                    </p>
+                </div>
+                <p style="font-size:.78rem;border-top:1px solid rgba(217,207,194,.2);padding-top:10px;color:var(--gold);">
+                    En los tres escenarios el ROIC supera al WACC (11,14 %) y multiplica el EVA actual (entre 2,8× y 4,2×).
+                </p>
+            </div>
+        </div>
     </section>
 
     <div class="nav">
         <div class="progress" id="dots"></div>
-        <div class="hint">← → navegar · F pantalla completa · 1/2/3 saltar expositor</div>
-        <div id="pageNum">1 / 12</div>
+        <div class="hint">← → navegar · F pantalla completa · N guion · 1/2/3 expositor · 0 anexo</div>
+        <div id="pageNum">1 / 10</div>
     </div>
+  </div>
 </div>
+
+<!-- Panel flotante de Guion + Temporizador (tecla N) -->
+<aside class="notes-panel" id="notesPanel">
+    <div class="notes-head">
+        <div>
+            <div class="notes-speaker" id="notesSpeaker"></div>
+            <div class="notes-time" id="notesTime"></div>
+        </div>
+        <div class="timer-wrap">
+            <span class="timer-val" id="timerVal">05:00</span>
+            <button class="n-btn" id="btnTimer" title="Iniciar / Pausar">▶</button>
+            <button class="n-btn" id="btnReset" title="Reiniciar 5 min">↺</button>
+        </div>
+    </div>
+    <div class="notes-body" id="notesBody"></div>
+</aside>
 
 <script>
 (function(){
+    const BASE_W = 1320, BASE_H = 790;
+    const deck = document.getElementById('deck');
     const slides = Array.from(document.querySelectorAll('.slide'));
     const dotsContainer = document.getElementById('dots');
     const pageNum = document.getElementById('pageNum');
     const progressFill = document.getElementById('progressFill');
     const cursor = document.getElementById('cursor');
     const cursorDot = document.getElementById('cursorDot');
+    const notesPanel = document.getElementById('notesPanel');
+    const notesSpeaker = document.getElementById('notesSpeaker');
+    const notesTime = document.getElementById('notesTime');
+    const notesBody = document.getElementById('notesBody');
     let current = 0;
 
+    /* Ajuste proporcional automático a cualquier pantalla */
+    function fitDeck(){
+        const pad = document.fullscreenElement ? 0 : 28;
+        const scale = Math.min((window.innerWidth - pad) / BASE_W, (window.innerHeight - pad) / BASE_H);
+        deck.style.transform = 'scale(' + Math.max(0.25, scale) + ')';
+    }
+    window.addEventListener('resize', fitDeck);
+    document.addEventListener('fullscreenchange', fitDeck);
+    fitDeck();
+
+    /* Indicadores inferiores por expositor */
     slides.forEach((s, i) => {
         const d = document.createElement('span');
         const p = s.dataset.presenter || '1';
         d.className = 'dot p' + p + (i === 0 ? ' on' : '');
-        d.dataset.i = i;
+        d.title = (i + 1) + ' · ' + (s.dataset.title || '');
         d.addEventListener('click', () => go(i));
         dotsContainer.appendChild(d);
     });
 
+    /* Cursor suave del primer código */
     let mx = 0, my = 0, cx = 0, cy = 0;
     document.addEventListener('mousemove', e => {
         mx = e.clientX; my = e.clientY;
@@ -1060,10 +1159,26 @@ tr:last-child td{border-bottom:none;}
         requestAnimationFrame(animC);
     })();
 
-    document.querySelectorAll('.card, .dot, .force, .goal, .kpi, .cycle-pill').forEach(el => {
+    document.querySelectorAll('.card, .dot, .force, .goal-row, .kpi, .cycle-pill').forEach(el => {
         el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
         el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
     });
+
+    /* Brillo radial sutil sobre tarjetas (estilo DeepSeek) */
+    document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+            card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+        });
+    });
+
+    function updateNotes(){
+        const s = slides[current];
+        notesSpeaker.textContent = s.dataset.speaker || '';
+        notesTime.textContent = 'Bloque: ' + (s.dataset.time || '');
+        notesBody.textContent = s.dataset.notes || '';
+    }
 
     function go(n){
         if (n < 0) n = 0;
@@ -1078,6 +1193,7 @@ tr:last-child td{border-bottom:none;}
         pageNum.textContent = (current + 1) + ' / ' + slides.length;
         progressFill.style.width = ((current + 1) / slides.length * 100) + '%';
         slides[current].scrollTop = 0;
+        updateNotes();
     }
 
     document.addEventListener('keydown', e => {
@@ -1087,9 +1203,11 @@ tr:last-child td{border-bottom:none;}
             if (!document.fullscreenElement) document.documentElement.requestFullscreen();
             else document.exitFullscreen();
         }
-        if (e.key === '1') go(0);
-        if (e.key === '2') go(4);
-        if (e.key === '3') go(8);
+        if (e.key === 'n' || e.key === 'N') notesPanel.classList.toggle('open');
+        if (e.key === '1') go(0); // Persona 1 (Portada)
+        if (e.key === '2') go(4); // Persona 2 (Porter)
+        if (e.key === '3') go(6); // Persona 3 (Recursos)
+        if (e.key === '0') go(9); // Anexo Q&A
     });
 
     let touchX = null;
@@ -1097,9 +1215,36 @@ tr:last-child td{border-bottom:none;}
     document.addEventListener('touchend', e => {
         if (touchX === null) return;
         const dx = e.changedTouches[0].screenX - touchX;
-        if (Math.abs(dx) > 50) { dx < 0 ? go(current+1) : go(current-1); }
+        if (Math.abs(dx) > 50) { dx < 0 ? go(current + 1) : go(current - 1); }
         touchX = null;
     }, {passive:true});
+
+    /* Temporizador de 5 min por expositor */
+    let secs = 300, timerId = null;
+    const timerVal = document.getElementById('timerVal');
+    const btnTimer = document.getElementById('btnTimer');
+    function drawTimer(){
+        const m = String(Math.floor(secs / 60)).padStart(2, '0');
+        const s = String(secs % 60).padStart(2, '0');
+        timerVal.textContent = m + ':' + s;
+        timerVal.style.color = secs <= 30 ? '#E8907E' : '#F7F3ED';
+    }
+    btnTimer.addEventListener('click', () => {
+        if (timerId) { clearInterval(timerId); timerId = null; btnTimer.textContent = '▶'; }
+        else {
+            btnTimer.textContent = '❚❚';
+            timerId = setInterval(() => {
+                if (secs > 0) { secs--; drawTimer(); }
+                else { clearInterval(timerId); timerId = null; btnTimer.textContent = '▶'; }
+            }, 1000);
+        }
+    });
+    document.getElementById('btnReset').addEventListener('click', () => {
+        clearInterval(timerId); timerId = null; secs = 300; btnTimer.textContent = '▶'; drawTimer();
+    });
+
+    updateNotes();
+    drawTimer();
 })();
 </script>
 
