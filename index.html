@@ -440,7 +440,18 @@ tr:last-child td{border-bottom:none;}
     .smap-loop{display:none;}
     .bsc-wrap{overflow-x:auto;}
     .bsc-table{min-width:780px;}
-}    
+}
+/* ===== LÁMINA 09 · BSC CON FLECHAS CAUSA-EFECTO ===== */
+.bsc-map-svg{width:100%;height:auto;max-height:562px;display:block;margin-top:2px;}
+.bsc-map-svg .bsc-node rect.box{transition:stroke .25s ease, filter .25s ease;}
+.bsc-map-svg .bsc-node:hover rect.box{stroke:#C06A3E;stroke-width:2;filter:drop-shadow(0 4px 10px rgba(43,33,24,.14));}
+.bsc-legend{display:flex;justify-content:space-between;align-items:center;margin-top:6px;
+    padding-top:6px;border-top:1px solid var(--line);font-size:.69rem;color:var(--muted);}
+.bsc-legend-items{display:flex;gap:18px;align-items:center;}
+.bsc-leg-item{display:flex;align-items:center;gap:6px;}
+.bsc-leg-line{width:22px;height:2px;background:#6F6255;display:inline-block;}
+.bsc-leg-line.cross{background:#C06A3E;}
+.bsc-leg-line.loop{background:none;border-top:2px dashed #C06A3E;}    
 </style>
 </head>
 <body>
@@ -1109,93 +1120,283 @@ Finalmente, el resultado vuelve a la cima financiera como excedentes que se rein
             </div>
         </div>
     </section>
-    <!-- 10 · BALANCED SCORECARD (BSC) -->
+    <!-- 10 · BALANCED SCORECARD (BSC CON RELACIONES CAUSA-EFECTO) -->
     <section class="slide" data-title="Balanced Scorecard" data-presenter="3" data-speaker="Persona 3 (Min 14:15 – 15:00)" data-time="0,8 min" data-notes="8. BALANCED SCORECARD (BSC)
-&quot;Para asegurar que la estrategia se ejecute, el Balanced Scorecard asigna indicadores, metas al 2030 e iniciativas concretas a cada perspectiva.
-Destacan cuatro metas clave: tope de 21 alumnos por aula en procesos, al menos 22 % de docentes con doctorado en capacidad organizacional, retención mínima de 85 % y al menos 30 % de postulantes que reconozcan el atributo humanista en estudiantes, sosteniendo un EVA positivo de 0,50 % en la perspectiva financiera.&quot;">
+&quot;El Balanced Scorecard vincula cada objetivo con su indicador, su meta al 2030 y las relaciones causa-efecto entre perspectivas.
+Desde la base financiera —cubriendo costos con el ajuste de 3,53 % y priorizando el bono doctoral— se fortalecen las cinco capacidades organizacionales.
+Destacan las conexiones cruzadas: la comunidad docente humanista impulsa simultáneamente la formación humanista, el acompañamiento y la selección exigente; y la ruta internacional refuerza tanto la visión global como el prestigio.
+Todo converge en sostener a la universidad con un EVA de 0,50 %, cuyos excedentes se reinvierten cerrando el ciclo.&quot;">
         <div class="presenter-tag p3">Persona 3 · 4/4</div>
-        <h3>09 · Balanced Scorecard (BSC) · Metas al 2030</h3>
-        <h2 class="reveal">Objetivos, indicadores, metas e iniciativas por perspectiva</h2>
-        <div class="rule"></div>
+        <h3>09 · Balanced Scorecard (BSC) · Relaciones causa-efecto y metas 2030</h3>
+        <h2 class="reveal">Cómo se conecta cada objetivo, su KPI y su meta en las 5 perspectivas</h2>
+        <div class="rule" style="margin:8px 0 10px 0;"></div>
 
-        <div class="bsc-wrap stagger">
-            <table class="bsc-table">
-                <thead>
-                    <tr>
-                        <th style="width:14%;">Perspectiva</th>
-                        <th style="width:24%;">Objetivo estratégico</th>
-                        <th style="width:25%;">Indicador (KPI)</th>
-                        <th style="width:13%;text-align:center;">Meta 2030</th>
-                        <th style="width:24%;">Iniciativa estratégica</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- FINANZAS (APORTE) -->
-                    <tr class="grp-end">
-                        <td class="persp-cell persp-fin-top">Finanzas<br>(Aporte)</td>
-                        <td class="obj-cell">Sostener a la universidad y reinvertir excedentes</td>
-                        <td>Spread económico (EVA = ROIC − WACC) y excedente reinvertible</td>
-                        <td class="meta-cell"><span class="meta-badge dark">EVA ≥ 0,50 %</span></td>
-                        <td>Gestión presupuestal orientada a becas, investigación e infraestructura</td>
-                    </tr>
+        <svg class="bsc-map-svg" viewBox="0 0 1192 558" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- Punta de flecha estándar -->
+                <marker id="bsc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                    <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#6F6255"/>
+                </marker>
+                <!-- Punta de flecha de relación cruzada / ciclo -->
+                <marker id="bsc-arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                    <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#C06A3E"/>
+                </marker>
+            </defs>
 
-                    <!-- ESTUDIANTES Y SOCIEDAD -->
-                    <tr>
-                        <td class="persp-cell persp-cli" rowspan="2">Estudiantes<br>y Sociedad</td>
-                        <td class="obj-cell">Posicionamiento del atributo humanista en postulantes</td>
-                        <td>% de postulantes que reconocen la formación humanista como diferenciador</td>
-                        <td class="meta-cell"><span class="meta-badge plum">≥ 30 %</span></td>
-                        <td>Comunicación diferenciada y encuestas de motivación a ingresantes</td>
-                    </tr>
-                    <tr class="grp-end">
-                        <td class="obj-cell">Retención y acompañamiento percibido por el estudiante</td>
-                        <td>Tasa de retención estudiantil de 1.º a 2.º año</td>
-                        <td class="meta-cell"><span class="meta-badge plum">≥ 85 %</span></td>
-                        <td>Seguimiento integral de inducción, tutoría y detección temprana</td>
-                    </tr>
+            <!-- ==================== BANDAS DE FONDO ==================== -->
+            <!-- Nivel 5: Finanzas (Aporte) -->
+            <rect x="0" y="4" width="1142" height="72" rx="3" fill="rgba(43,33,24,0.06)" stroke="#D9CFC2" stroke-width="1"/>
+            <rect x="0" y="4" width="146" height="72" rx="3" fill="#2B2118"/>
+            <text x="73" y="34" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" font-weight="600" letter-spacing="1.2" fill="#C9BCAA">NIVEL 5 · APORTE</text>
+            <text x="73" y="51" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#F7F3ED">FINANZAS</text>
 
-                    <!-- PROCESOS INTERNOS -->
-                    <tr>
-                        <td class="persp-cell persp-proc" rowspan="2">Procesos<br>Internos</td>
-                        <td class="obj-cell">Mantener acompañamiento cercano y personalizado</td>
-                        <td>Número máximo de estudiantes por aula / sección</td>
-                        <td class="meta-cell"><span class="meta-badge green">≤ 21 alumnos</span></td>
-                        <td>Política de control de aforo por sección y planificación académica</td>
-                    </tr>
-                    <tr class="grp-end">
-                        <td class="obj-cell">Garantizar formación humanista, práctica e internacional</td>
-                        <td>% de créditos humanistas y participación en Kaman, CEE, simuladores o movilidad</td>
-                        <td class="meta-cell"><span class="meta-badge green">28,57 % / ACBSP</span></td>
-                        <td>Consolidación de malla humanista, clases espejo y proyectos aplicados</td>
-                    </tr>
+            <!-- Nivel 4: Estudiantes y Sociedad -->
+            <rect x="0" y="108" width="1142" height="86" rx="3" fill="rgba(107,74,92,0.06)" stroke="#D9CFC2" stroke-width="1"/>
+            <rect x="0" y="108" width="146" height="86" rx="3" fill="#6B4A5C"/>
+            <text x="73" y="138" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" font-weight="600" letter-spacing="1.2" fill="#E6D8DF">NIVEL 4 · CLIENTE</text>
+            <text x="73" y="155" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#F7F3ED">ESTUDIANTES</text>
+            <text x="73" y="170" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#F7F3ED">Y SOCIEDAD</text>
 
-                    <!-- CAPACIDAD ORGANIZACIONAL -->
-                    <tr>
-                        <td class="persp-cell persp-cap" rowspan="2">Capacidad<br>Organizacional</td>
-                        <td class="obj-cell">Fortalecer la plana docente con perfil humanista y doctoral</td>
-                        <td>% de docentes de la Escuela con grado de doctorado</td>
-                        <td class="meta-cell"><span class="meta-badge gold">≥ 22 %</span></td>
-                        <td>Programa de bonificación doctoral (16 TC + 13 TP) y selección exigente</td>
-                    </tr>
-                    <tr class="grp-end">
-                        <td class="obj-cell">Sostener red de convenios y equipo de acompañamiento</td>
-                        <td>Convenios internacionales activos y cobertura de tutoría docente</td>
-                        <td class="meta-cell"><span class="meta-badge gold">+80 convenios</span></td>
-                        <td>Renovación de alianzas marco y capacitación continua a tutores</td>
-                    </tr>
+            <!-- Nivel 3: Procesos Internos -->
+            <rect x="0" y="230" width="1142" height="86" rx="3" fill="rgba(74,107,87,0.07)" stroke="#D9CFC2" stroke-width="1"/>
+            <rect x="0" y="230" width="146" height="86" rx="3" fill="#4A6B57"/>
+            <text x="73" y="260" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" font-weight="600" letter-spacing="1.2" fill="#D5E3DA">NIVEL 3 · OPERACIÓN</text>
+            <text x="73" y="277" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#F7F3ED">PROCESOS</text>
+            <text x="73" y="292" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#F7F3ED">INTERNOS</text>
 
-                    <!-- FINANZAS (BASE) -->
-                    <tr>
-                        <td class="persp-cell persp-fin-base">Finanzas<br>(Base)</td>
-                        <td class="obj-cell">Cubrir costos con la cuota y financiar la diferenciación</td>
-                        <td>Ajuste de cuota en Administración frente al costo del bono doctoral</td>
-                        <td class="meta-cell"><span class="meta-badge">ROIC 11,64 %</span></td>
-                        <td>Incremento gradual (+3,53 %) que cubre S/ 65.414/año de bono y suma +S/ 480 mil</td>
-                    </tr>
-                </tbody>
-            </table>
+            <!-- Nivel 2: Capacidad Organizacional -->
+            <rect x="0" y="356" width="1142" height="86" rx="3" fill="rgba(176,141,79,0.09)" stroke="#D9CFC2" stroke-width="1"/>
+            <rect x="0" y="356" width="146" height="86" rx="3" fill="#B08D4F"/>
+            <text x="73" y="386" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" font-weight="600" letter-spacing="1.2" fill="#F4ECDC">NIVEL 2 · SOPORTE</text>
+            <text x="73" y="403" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#F7F3ED">CAPACIDAD</text>
+            <text x="73" y="418" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" fill="#F7F3ED">ORGANIZACIONAL</text>
+
+            <!-- Nivel 1: Finanzas (Base) -->
+            <rect x="0" y="480" width="1142" height="72" rx="3" fill="rgba(192,106,62,0.08)" stroke="#D9CFC2" stroke-width="1"/>
+            <rect x="0" y="480" width="146" height="72" rx="3" fill="#C06A3E"/>
+            <text x="73" y="510" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.5" font-weight="600" letter-spacing="1.2" fill="#F8E4D8">NIVEL 1 · BASE</text>
+            <text x="73" y="527" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#F7F3ED">FINANZAS</text>
+
+            <!-- ==================== FLECHAS CAUSA-EFECTO ==================== -->
+            <g fill="none" stroke-linecap="round">
+                <!-- 1 -> 2: Finanzas Base a Capacidad Organizacional -->
+                <line x1="251.5" y1="486" x2="251.5" y2="439" stroke="#6F6255" stroke-width="1.6" marker-end="url(#bsc-arr)"/>
+                <line x1="449.5" y1="486" x2="449.5" y2="439" stroke="#6F6255" stroke-width="1.6" marker-end="url(#bsc-arr)"/>
+                <line x1="647.5" y1="486" x2="647.5" y2="439" stroke="#6F6255" stroke-width="1.6" marker-end="url(#bsc-arr)"/>
+                <line x1="845.5" y1="486" x2="845.5" y2="439" stroke="#6F6255" stroke-width="1.6" marker-end="url(#bsc-arr)"/>
+                <line x1="1043.5" y1="486" x2="1043.5" y2="439" stroke="#6F6255" stroke-width="1.6" marker-end="url(#bsc-arr)"/>
+
+                <!-- 2 -> 3: Capacidad Organizacional a Procesos Internos -->
+                <line x1="251.5" y1="362" x2="251.5" y2="313" stroke="#6F6255" stroke-width="1.6" marker-end="url(#bsc-arr)"/>
+                <line x1="449.5" y1="362" x2="449.5" y2="313" stroke="#6F6255" stroke-width="1.6" marker-end="url(#bsc-arr)"/>
+                <line x1="647.5" y1="362" x2="647.5" y2="313" stroke="#6F6255" stroke-width="1.6" marker-end="url(#bsc-arr)"/>
+                <line x1="845.5" y1="362" x2="845.5" y2="313" stroke="#6F6255" stroke-width="1.6" marker-end="url(#bsc-arr)"/>
+                <line x1="1043.5" y1="362" x2="1043.5" y2="313" stroke="#6F6255" stroke-width="1.6" marker-end="url(#bsc-arr)"/>
+                <!-- Relaciones cruzadas desde Comunidad docente humanista (Col 3 -> Col 2 y Col 1) -->
+                <line x1="606" y1="362" x2="486" y2="313" stroke="#C06A3E" stroke-width="1.8" marker-end="url(#bsc-arr-accent)"/>
+                <path d="M 580 362 Q 445 344 304 313" stroke="#C06A3E" stroke-width="1.8" marker-end="url(#bsc-arr-accent)"/>
+
+                <!-- 3 -> 4: Procesos Internos a Estudiantes y Sociedad -->
+                <line x1="251.5" y1="236" x2="251.5" y2="191" stroke="#6F6255" stroke-width="1.6" marker-end="url(#bsc-arr)"/>
+                <line x1="449.5" y1="236" x2="449.5" y2="191" stroke="#6F6255" stroke-width="1.6" marker-end="url(#bsc-arr)"/>
+                <line x1="647.5" y1="236" x2="647.5" y2="191" stroke="#6F6255" stroke-width="1.6" marker-end="url(#bsc-arr)"/>
+                <line x1="845.5" y1="236" x2="845.5" y2="191" stroke="#6F6255" stroke-width="1.6" marker-end="url(#bsc-arr)"/>
+                <line x1="1043.5" y1="236" x2="1043.5" y2="191" stroke="#6F6255" stroke-width="1.6" marker-end="url(#bsc-arr)"/>
+                <!-- Relación cruzada: Ruta de internacionalización (Col 4) -> Exigencia y prestigio (Col 3) -->
+                <line x1="802" y1="236" x2="690" y2="191" stroke="#C06A3E" stroke-width="1.8" marker-end="url(#bsc-arr-accent)"/>
+
+                <!-- 4 -> 5: Estudiantes y Sociedad convergen a Finanzas (Aporte) -->
+                <line x1="251.5" y1="114" x2="418" y2="73" stroke="#6F6255" stroke-width="1.6" marker-end="url(#bsc-arr)"/>
+                <line x1="449.5" y1="114" x2="532" y2="73" stroke="#6F6255" stroke-width="1.6" marker-end="url(#bsc-arr)"/>
+                <line x1="647.5" y1="114" x2="647.5" y2="73" stroke="#6F6255" stroke-width="1.6" marker-end="url(#bsc-arr)"/>
+                <line x1="845.5" y1="114" x2="762" y2="73" stroke="#6F6255" stroke-width="1.6" marker-end="url(#bsc-arr)"/>
+                <line x1="1043.5" y1="114" x2="876" y2="73" stroke="#6F6255" stroke-width="1.6" marker-end="url(#bsc-arr)"/>
+
+                <!-- Ciclo de refuerzo lateral (Nivel 5 -> Nivel 1) -->
+                <path d="M 937 40 L 1158 40 Q 1166 40 1166 48 L 1166 508 Q 1166 516 1158 516 L 1138 516"
+                      stroke="#C06A3E" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#bsc-arr-accent)"/>
+            </g>
+            <text x="1181" y="278" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="700"
+                  letter-spacing="1.4" fill="#9E4F2A" transform="rotate(-90 1181 278)">↻ CICLO DE REFUERZO · REINVERSIÓN</text>
+
+            <!-- ==================== NODOS NIVEL 5 · FINANZAS (APORTE) ==================== -->
+            <g class="bsc-node">
+                <rect class="box" x="358" y="10" width="579" height="60" rx="3" fill="#F7F3ED" stroke="#2B2118" stroke-width="1.6"/>
+                <text x="647.5" y="29" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#2B2118">Sostener a la universidad (excedentes y demanda estable)</text>
+                <text x="530" y="51" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#4A3F35">KPI: Utilidad neta creciente (base 2026) · Reinversión en becas e investigación</text>
+                <rect x="748" y="38" width="176" height="22" rx="2" fill="#2B2118"/>
+                <text x="836" y="52.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" fill="#F7F3ED">Meta: EVA 0,50 % (+S/ 480 mil)</text>
+            </g>
+
+            <!-- ==================== NODOS NIVEL 4 · ESTUDIANTES Y SOCIEDAD ==================== -->
+            <!-- Col 1 -->
+            <g class="bsc-node">
+                <rect class="box" x="160" y="114" width="183" height="74" rx="3" fill="#F7F3ED" stroke="#6B4A5C" stroke-width="1.3"/>
+                <text x="251.5" y="131" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">Atributo humanista</text>
+                <text x="251.5" y="143" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">reconocido</text>
+                <text x="251.5" y="158" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" fill="#6F6255">KPI: % postulantes que lo eligen</text>
+                <rect x="196" y="164" width="111" height="18" rx="2" fill="rgba(107,74,92,0.14)"/>
+                <text x="251.5" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#6B4A5C">Meta: ≥ 30 %</text>
+            </g>
+            <!-- Col 2 -->
+            <g class="bsc-node">
+                <rect class="box" x="358" y="114" width="183" height="74" rx="3" fill="#F7F3ED" stroke="#6B4A5C" stroke-width="1.3"/>
+                <text x="449.5" y="131" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">Estudiantes</text>
+                <text x="449.5" y="143" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">acompañados</text>
+                <text x="449.5" y="158" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" fill="#6F6255">KPI: Retención 1.º a 2.º año</text>
+                <rect x="394" y="164" width="111" height="18" rx="2" fill="rgba(107,74,92,0.14)"/>
+                <text x="449.5" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#6B4A5C">Meta: ≥ 85 %</text>
+            </g>
+            <!-- Col 3 -->
+            <g class="bsc-node">
+                <rect class="box" x="556" y="114" width="183" height="74" rx="3" fill="#F7F3ED" stroke="#6B4A5C" stroke-width="1.3"/>
+                <text x="647.5" y="131" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">Exigencia y</text>
+                <text x="647.5" y="143" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">prestigio</text>
+                <text x="647.5" y="158" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" fill="#6F6255">KPI: 1.ª opción · Respaldo docente</text>
+                <rect x="586" y="164" width="123" height="18" rx="2" fill="rgba(107,74,92,0.14)"/>
+                <text x="647.5" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.8" font-weight="700" fill="#6B4A5C">Demanda estable</text>
+            </g>
+            <!-- Col 4 -->
+            <g class="bsc-node">
+                <rect class="box" x="754" y="114" width="183" height="74" rx="3" fill="#F7F3ED" stroke="#6B4A5C" stroke-width="1.3"/>
+                <text x="845.5" y="131" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">Egresados con</text>
+                <text x="845.5" y="143" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">visión global</text>
+                <text x="845.5" y="158" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" fill="#6F6255">KPI: Experiencia y redes internac.</text>
+                <rect x="782" y="164" width="127" height="18" rx="2" fill="rgba(107,74,92,0.14)"/>
+                <text x="845.5" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.8" font-weight="700" fill="#6B4A5C">Proyección global</text>
+            </g>
+            <!-- Col 5 -->
+            <g class="bsc-node">
+                <rect class="box" x="952" y="114" width="183" height="74" rx="3" fill="#F7F3ED" stroke="#6B4A5C" stroke-width="1.3"/>
+                <text x="1043.5" y="131" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">Egresados que</text>
+                <text x="1043.5" y="143" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">lideran y emprenden</text>
+                <text x="1043.5" y="158" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" fill="#6F6255">KPI: Gestión y creación de empresas</text>
+                <rect x="980" y="164" width="127" height="18" rx="2" fill="rgba(107,74,92,0.14)"/>
+                <text x="1043.5" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.8" font-weight="700" fill="#6B4A5C">Impacto empresarial</text>
+            </g>
+
+            <!-- ==================== NODOS NIVEL 3 · PROCESOS INTERNOS ==================== -->
+            <!-- Col 1 -->
+            <g class="bsc-node">
+                <rect class="box" x="160" y="236" width="183" height="74" rx="3" fill="#F7F3ED" stroke="#4A6B57" stroke-width="1.3"/>
+                <text x="251.5" y="253" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">Formación humanista</text>
+                <text x="251.5" y="265" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">e integral</text>
+                <text x="251.5" y="280" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" fill="#6F6255">KPI: % malla humanid. + 3 menc.</text>
+                <rect x="184" y="286" width="135" height="18" rx="2" fill="rgba(74,107,87,0.14)"/>
+                <text x="251.5" y="298" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#4A6B57">Meta: 28,57 % malla</text>
+            </g>
+            <!-- Col 2 -->
+            <g class="bsc-node">
+                <rect class="box" x="358" y="236" width="183" height="74" rx="3" fill="#F7F3ED" stroke="#4A6B57" stroke-width="1.3"/>
+                <text x="449.5" y="253" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">Acompañamiento</text>
+                <text x="449.5" y="265" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">personalizado</text>
+                <text x="449.5" y="280" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" fill="#6F6255">KPI: Aforo aula · Tutoría y soporte</text>
+                <rect x="380" y="286" width="139" height="18" rx="2" fill="rgba(74,107,87,0.14)"/>
+                <text x="449.5" y="298" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#4A6B57">Meta: ≤ 21 alum./clase</text>
+            </g>
+            <!-- Col 3 -->
+            <g class="bsc-node">
+                <rect class="box" x="556" y="236" width="183" height="74" rx="3" fill="#F7F3ED" stroke="#4A6B57" stroke-width="1.3"/>
+                <text x="647.5" y="253" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">Selección exigente</text>
+                <text x="647.5" y="265" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">de docentes</text>
+                <text x="647.5" y="280" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" fill="#6F6255">KPI: % plana con doctorado</text>
+                <rect x="578" y="286" width="139" height="18" rx="2" fill="rgba(74,107,87,0.14)"/>
+                <text x="647.5" y="298" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#4A6B57">Meta: ≥ 22 % doctores</text>
+            </g>
+            <!-- Col 4 -->
+            <g class="bsc-node">
+                <rect class="box" x="754" y="236" width="183" height="74" rx="3" fill="#F7F3ED" stroke="#4A6B57" stroke-width="1.3"/>
+                <text x="845.5" y="253" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">Ruta de</text>
+                <text x="845.5" y="265" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">internacionalización</text>
+                <text x="845.5" y="280" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" fill="#6F6255">KPI: Movilidad, espejo y ACBSP</text>
+                <rect x="780" y="286" width="131" height="18" rx="2" fill="rgba(74,107,87,0.14)"/>
+                <text x="845.5" y="298" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#4A6B57">Meta: Proceso ACBSP</text>
+            </g>
+            <!-- Col 5 -->
+            <g class="bsc-node">
+                <rect class="box" x="952" y="236" width="183" height="74" rx="3" fill="#F7F3ED" stroke="#4A6B57" stroke-width="1.3"/>
+                <text x="1043.5" y="253" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">Aprendizaje</text>
+                <text x="1043.5" y="265" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">práctico</text>
+                <text x="1043.5" y="280" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" fill="#6F6255">KPI: Propuestas sostenibles / año</text>
+                <rect x="976" y="286" width="135" height="18" rx="2" fill="rgba(74,107,87,0.14)"/>
+                <text x="1043.5" y="298" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#4A6B57">Meta: ≥ 5 prop./año</text>
+            </g>
+
+            <!-- ==================== NODOS NIVEL 2 · CAPACIDAD ORGANIZACIONAL ==================== -->
+            <!-- Col 1 -->
+            <g class="bsc-node">
+                <rect class="box" x="160" y="362" width="183" height="74" rx="3" fill="#F7F3ED" stroke="#B08D4F" stroke-width="1.3"/>
+                <text x="251.5" y="379" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">Identidad y diseño</text>
+                <text x="251.5" y="391" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">curricular</text>
+                <text x="251.5" y="406" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" fill="#6F6255">Identidad católica y malla común</text>
+                <rect x="184" y="412" width="135" height="18" rx="2" fill="rgba(176,141,79,0.18)"/>
+                <text x="251.5" y="424" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.8" font-weight="700" fill="#7E5F26">Resp: Dir. Escuela</text>
+            </g>
+            <!-- Col 2 -->
+            <g class="bsc-node">
+                <rect class="box" x="358" y="362" width="183" height="74" rx="3" fill="#F7F3ED" stroke="#B08D4F" stroke-width="1.3"/>
+                <text x="449.5" y="379" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">Equipo de</text>
+                <text x="449.5" y="391" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">acompañamiento</text>
+                <text x="449.5" y="406" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" fill="#6F6255">Tutoría y soporte psicopedag.</text>
+                <rect x="378" y="412" width="143" height="18" rx="2" fill="rgba(176,141,79,0.18)"/>
+                <text x="449.5" y="424" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.8" font-weight="700" fill="#7E5F26">Resp: Bienestar y Tut.</text>
+            </g>
+            <!-- Col 3 -->
+            <g class="bsc-node">
+                <rect class="box" x="556" y="362" width="183" height="74" rx="3" fill="#F7F3ED" stroke="#C06A3E" stroke-width="1.6"/>
+                <text x="647.5" y="379" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">Comunidad docente</text>
+                <text x="647.5" y="391" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">humanista</text>
+                <text x="647.5" y="406" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" fill="#6F6255">Posgrado · Bono doc. (16 TC+13 TP)</text>
+                <rect x="576" y="412" width="143" height="18" rx="2" fill="rgba(192,106,62,0.16)"/>
+                <text x="647.5" y="424" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.8" font-weight="700" fill="#9E4F2A">29 doctores (22,1 %)</text>
+            </g>
+            <!-- Col 4 -->
+            <g class="bsc-node">
+                <rect class="box" x="754" y="362" width="183" height="74" rx="3" fill="#F7F3ED" stroke="#B08D4F" stroke-width="1.3"/>
+                <text x="845.5" y="379" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">Red de convenios</text>
+                <text x="845.5" y="391" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">y ACBSP</text>
+                <text x="845.5" y="406" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" fill="#6F6255">Alianzas en 25 países · Calidad</text>
+                <rect x="780" y="412" width="131" height="18" rx="2" fill="rgba(176,141,79,0.18)"/>
+                <text x="845.5" y="424" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.8" font-weight="700" fill="#7E5F26">+80 convenios · DRIC</text>
+            </g>
+            <!-- Col 5 -->
+            <g class="bsc-node">
+                <rect class="box" x="952" y="362" width="183" height="74" rx="3" fill="#F7F3ED" stroke="#B08D4F" stroke-width="1.3"/>
+                <text x="1043.5" y="379" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">Ecosistema de</text>
+                <text x="1043.5" y="391" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.2" font-weight="700" fill="#2B2118">desarrollo profesional</text>
+                <text x="1043.5" y="406" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.6" fill="#6F6255">Kaman · CompanyGame · CEE</text>
+                <rect x="976" y="412" width="135" height="18" rx="2" fill="rgba(176,141,79,0.18)"/>
+                <text x="1043.5" y="424" text-anchor="middle" font-family="Inter,sans-serif" font-size="8.8" font-weight="700" fill="#7E5F26">Resp: Coord. Acad.</text>
+            </g>
+
+            <!-- ==================== NODOS NIVEL 1 · FINANZAS (BASE) ==================== -->
+            <!-- Base Izquierda -->
+            <g class="bsc-node">
+                <rect class="box" x="160" y="486" width="381" height="60" rx="3" fill="#F7F3ED" stroke="#C06A3E" stroke-width="1.5"/>
+                <text x="350.5" y="505" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#2B2118">Cubrir el costo de la propuesta con la cuota</text>
+                <text x="275" y="528" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#4A3F35">Sin economía de escala (grupos ≤ 21)</text>
+                <rect x="382" y="515" width="148" height="21" rx="2" fill="#C06A3E"/>
+                <text x="456" y="529" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#F7F3ED">+3,53 % (+S/ 545 mil/año)</text>
+            </g>
+            <!-- Base Derecha -->
+            <g class="bsc-node">
+                <rect class="box" x="556" y="486" width="579" height="60" rx="3" fill="#F7F3ED" stroke="#C06A3E" stroke-width="1.5"/>
+                <text x="845.5" y="505" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#2B2118">Priorizar inversión en docentes, vínculos internacionales y desarrollo prof.</text>
+                <text x="742" y="528" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#4A3F35">Bono doctoral anual: S/ 65.414 · Foco en diferenciación</text>
+                <rect x="944" y="515" width="178" height="21" rx="2" fill="#4A6B57"/>
+                <text x="1033" y="529" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#F7F3ED">ROIC 11,64 % (&gt; WACC 11,14 %)</text>
+            </g>
+        </svg>
+
+        <div class="bsc-legend">
+            <div class="bsc-legend-items">
+                <span class="bsc-leg-item"><span class="bsc-leg-line"></span>Relación causa-efecto directa</span>
+                <span class="bsc-leg-item"><span class="bsc-leg-line cross"></span>Refuerzo cruzado (docentes e internacionalización)</span>
+                <span class="bsc-leg-item"><span class="bsc-leg-line loop"></span>Ciclo de refuerzo (reinversión de excedentes)</span>
+            </div>
+            <span>Fuente: Informe Grupo 7 (Secc. 7–10) y EE.FF. UCSP 2025</span>
         </div>
-    </section>  
+    </section>
 
     <!-- 10 · ANEXO TÉCNICO (RESPALDO Q&A) -->
     <section class="slide" data-title="Anexo Q&A" data-presenter="3" data-speaker="Anexo · Respaldo Q&A" data-time="Preguntas" data-notes="RESPALDO PARA PREGUNTAS DEL JURADO (Actualizado con Excel)
