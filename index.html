@@ -357,6 +357,90 @@ tr:last-child td{border-bottom:none;}
 @media(prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;}
 }
+/* ===== LÁMINA 08 · MAPA ESTRATÉGICO (FIGURA 13) ===== */
+.smap-layout{display:grid;grid-template-columns:1fr 52px;gap:14px;align-items:stretch;margin-top:6px;}
+.smap-stack{display:flex;flex-direction:column;gap:0;}
+.smap-band{display:grid;grid-template-columns:162px 1fr;gap:14px;align-items:stretch;
+    padding:9px 12px;border:1px solid var(--line);border-radius:2px;background:rgba(237,230,218,.48);}
+.smap-band.b-fin-top{border-left:4px solid var(--ink);background:rgba(43,33,24,.06);}
+.smap-band.b-cli{border-left:4px solid var(--plum);background:rgba(107,74,92,.06);}
+.smap-band.b-proc{border-left:4px solid var(--green);background:rgba(74,107,87,.07);}
+.smap-band.b-cap{border-left:4px solid var(--gold);background:rgba(176,141,79,.08);}
+.smap-band.b-fin-base{border-left:4px solid var(--accent);background:rgba(192,106,62,.07);}
+
+.smap-persp{display:flex;flex-direction:column;justify-content:center;padding:8px 10px;
+    border-radius:2px;color:var(--paper);text-align:left;}
+.smap-persp .p-num{font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;opacity:.78;margin-bottom:3px;}
+.smap-persp .p-name{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.25;}
+.b-fin-top .smap-persp{background:var(--ink);}
+.b-cli .smap-persp{background:var(--plum);}
+.b-proc .smap-persp{background:var(--green);}
+.b-cap .smap-persp{background:var(--gold);}
+.b-fin-base .smap-persp{background:var(--accent);}
+
+.smap-nodes{display:grid;gap:10px;align-items:stretch;}
+.smap-nodes.cols-2{grid-template-columns:repeat(2,1fr);}
+.smap-nodes.cols-5{grid-template-columns:repeat(5,1fr);}
+
+.smap-node{background:var(--paper);border:1px solid var(--line);border-radius:2px;
+    padding:12px 11px;display:flex;align-items:center;justify-content:center;text-align:center;
+    font-size:.82rem;font-weight:600;line-height:1.3;color:var(--ink);min-height:64px;
+    box-shadow:0 2px 6px rgba(43,33,24,.04);
+    transition:transform .3s var(--ease-out),border-color .25s var(--ease),box-shadow .3s var(--ease-out);}
+.smap-nodes.cols-2 .smap-node{font-size:.88rem;min-height:58px;padding:12px 18px;}
+.smap-node:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 6px 14px rgba(43,33,24,.09);}
+.smap-node em{display:block;font-style:normal;font-size:.7rem;font-weight:500;color:var(--muted);margin-top:3px;}
+
+.smap-arrows{display:grid;grid-template-columns:162px 1fr;gap:14px;padding:2px 12px;height:20px;align-items:center;}
+.smap-arrows-cols{display:grid;gap:10px;text-align:center;color:var(--accent);font-size:.78rem;font-weight:700;line-height:1;}
+.smap-arrows-cols.cols-2{grid-template-columns:repeat(2,1fr);}
+.smap-arrows-cols.cols-5{grid-template-columns:repeat(5,1fr);}
+
+.smap-loop{border:1.5px dashed var(--accent);border-left:none;border-radius:0 12px 12px 0;
+    position:relative;display:flex;align-items:center;justify-content:center;
+    background:rgba(192,106,62,.05);margin:28px 0;}
+.smap-loop::before{content:'◀';position:absolute;bottom:-9px;left:-4px;color:var(--accent);font-size:.8rem;}
+.smap-loop::after{content:'●';position:absolute;top:-7px;left:-4px;color:var(--ink);font-size:.55rem;}
+.smap-loop span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.66rem;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep);white-space:nowrap;}
+
+/* ===== LÁMINA 09 · BALANCED SCORECARD (BSC) ===== */
+.bsc-wrap{margin-top:4px;border:1.5px solid var(--ink);border-radius:2px;overflow:hidden;background:var(--paper);}
+.bsc-table{width:100%;border-collapse:collapse;table-layout:fixed;}
+.bsc-table thead th{background:var(--ink);color:var(--paper);font-size:.66rem;letter-spacing:.14em;
+    text-transform:uppercase;padding:10px 12px;border-bottom:2px solid var(--accent);text-align:left;font-weight:700;}
+.bsc-table tbody td{padding:8px 11px;font-size:.77rem;line-height:1.36;color:var(--ink-soft);
+    border-bottom:1px solid var(--line);border-right:1px solid rgba(217,207,194,.65);vertical-align:middle;}
+.bsc-table tbody td:last-child{border-right:none;}
+.bsc-table tbody tr.grp-end td{border-bottom:2px solid var(--ink);}
+.bsc-table tbody tr:last-child td{border-bottom:none;}
+
+.bsc-table td.persp-cell{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--paper);text-align:center;line-height:1.28;padding:8px 8px;border-right:1.5px solid var(--ink);}
+.persp-fin-top{background:var(--ink);}
+.persp-cli{background:var(--plum);}
+.persp-proc{background:var(--green);}
+.persp-cap{background:var(--gold);}
+.persp-fin-base{background:var(--accent);}
+
+.bsc-table td.obj-cell{font-weight:600;color:var(--ink);font-size:.78rem;}
+.bsc-table td.meta-cell{text-align:center;}
+.meta-badge{display:inline-block;padding:4px 9px;border-radius:2px;font-size:.74rem;font-weight:700;
+    font-variant-numeric:tabular-nums;background:var(--paper-deep);border:1px solid var(--accent);
+    color:var(--accent-deep);white-space:nowrap;}
+.meta-badge.green{border-color:var(--green);color:var(--green);background:rgba(74,107,87,.09);}
+.meta-badge.plum{border-color:var(--plum);color:var(--plum);background:rgba(107,74,92,.09);}
+.meta-badge.gold{border-color:var(--gold);color:#7E5F26;background:rgba(176,141,79,.12);}
+.meta-badge.dark{border-color:var(--ink);color:var(--paper);background:var(--ink);}
+
+@media(max-width:900px){
+    .smap-layout{grid-template-columns:1fr;}
+    .smap-band,.smap-arrows{grid-template-columns:1fr;}
+    .smap-nodes.cols-5{grid-template-columns:1fr 1fr;}
+    .smap-loop{display:none;}
+    .bsc-wrap{overflow-x:auto;}
+    .bsc-table{min-width:780px;}
+}    
 </style>
 </head>
 <body>
@@ -915,105 +999,203 @@ La conclusión: sí, la propuesta genera valor. No solo cubre su costo de capita
         </div>
     </section>
 
-    <!-- 9 · MAPA ESTRATÉGICO, BSC Y CIERRE (FIGURA 13) -->
-    <section class="slide" data-title="Mapa estratégico y BSC" data-presenter="3" data-speaker="Persona 3 (Min 13:00 – 15:00)" data-time="2 min" data-notes="7. MAPA ESTRATÉGICO, BSC E IMPACTO INTEGRADO (Figura 13)
-[Mencionar solo 4 o 5 indicadores.]
-&quot;El mapa estratégico muestra cómo llegamos a ser la primera opción. Se lee de abajo hacia arriba, en cuatro niveles.
-En la base, la capacidad organizacional: la comunidad docente humanista, la identidad y el diseño curricular, el equipo de acompañamiento y la red de convenios.
-Esa base sostiene los procesos internos: formación humanista, acompañamiento, selección exigente de docentes, internacionalización y aprendizaje práctico.
-Estos procesos producen lo que percibe el estudiante y la sociedad: que el postulante reconozca el atributo humanista, que el estudiante permanezca y que el egresado lidere y emprenda.
-Eso se traduce en finanzas: demanda estable y excedetentes que se reinvierten en la misma base. Así se cierra un ciclo de refuerzo.
-Para saber si funciona, seguimos pocos indicadores clave:
-Ser primera opción del sur en 2030, que es el objetivo central.
-Que al menos 30 % de postulantes reconozca lo humanista como atributo principal.
-Máximo 21 alumnos por clase.
-Al menos 22 % de docentes con doctorado.
-Retención de 85 % anual.
-Para cerrar: la UCSP no necesita ganar por volumen ni por precio. Su camino es ser la opción humanista y exigente para quien busca formarse como persona y como gestor, y las cifras muestran que además crea valor. Muchas gracias, quedamos atentos a sus preguntas.&quot;">
-        <div class="presenter-tag p3">UCSP</div>
-        <h3>08 · Mapa estratégico y BSC · Figura 13</h3>
-        <h2 class="reveal">Causa-efecto de abajo hacia arriba y cinco indicadores clave</h2>
+    <!-- 9 · MAPA ESTRATÉGICO (FIGURA 13) -->
+    <section class="slide" data-title="Mapa estratégico" data-presenter="3" data-speaker="Persona 3 (Min 13:00 – 14:15)" data-time="1,2 min" data-notes="7. MAPA ESTRATÉGICO (Figura 13)
+&quot;El mapa estratégico traduce nuestra propuesta en cinco niveles conectados de abajo hacia arriba en un ciclo de refuerzo.
+En la base financiera cubrimos costos con la cuota y priorizamos la inversión en docentes y vínculos internacionales.
+Esa inversión fortalece cinco capacidades organizacionales: identidad curricular, comunidad docente humanista, equipo de acompañamiento, red de convenios y ecosistema profesional.
+Estas capacidades sostienen nuestros cinco procesos internos clave, que generan valor directo para los estudiantes y la sociedad.
+Finalmente, el resultado vuelve a la cima financiera como excedentes que se reinvierten en becas, investigación e infraestructura, cerrando el círculo virtuoso.&quot;">
+        <div class="presenter-tag p3">Persona 3 · 3/4</div>
+        <h3>08 · Mapa estratégico · Figura 13</h3>
+        <h2 class="reveal">Cinco niveles en relación causa-efecto y ciclo de refuerzo</h2>
         <div class="rule"></div>
 
-        <div class="grid-2" style="grid-template-columns:1.45fr 1fr;gap:26px;align-items:start;">
-            <!-- Izquierda: Mapa de 4 niveles + ciclo de refuerzo -->
-            <div>
-                <div class="cycle4">
-                    <div class="cycle-row">
-                        <div class="cycle-label">4 · Finanzas</div>
-                        <div class="cycle-content">
-                            <span class="cycle-pill">Demanda estable</span>
-                            <span class="cycle-pill">Cubrir costo con la cuota</span>
-                            <span class="cycle-pill">Excedentes reinvertidos en la base</span>
-                        </div>
+        <div class="smap-layout stagger">
+            <div class="smap-stack">
+                <!-- Nivel 5 (Cima): Finanzas aporte -->
+                <div class="smap-band b-fin-top">
+                    <div class="smap-persp">
+                        <span class="p-num">Nivel 5 · Aporte</span>
+                        <span class="p-name">Finanzas (Impacto)</span>
                     </div>
-                    <div class="cycle-arrows">▲</div>
-                    <div class="cycle-row">
-                        <div class="cycle-label p3">3 · Estudiantes y sociedad</div>
-                        <div class="cycle-content">
-                            <span class="cycle-pill">Atributo humanista reconocido</span>
-                            <span class="cycle-pill">Permanencia</span>
-                            <span class="cycle-pill">Exigencia y prestigio</span>
-                            <span class="cycle-pill">Egresados que lideran y emprenden</span>
-                        </div>
-                    </div>
-                    <div class="cycle-arrows">▲</div>
-                    <div class="cycle-row">
-                        <div class="cycle-label p2">2 · Procesos internos</div>
-                        <div class="cycle-content">
-                            <span class="cycle-pill">Formación humanista (28,57%)</span>
-                            <span class="cycle-pill">Acompañamiento (≤ 21)</span>
-                            <span class="cycle-pill">Selección docente</span>
-                            <span class="cycle-pill">Internacionalización</span>
-                            <span class="cycle-pill">Aprendizaje práctico</span>
-                        </div>
-                    </div>
-                    <div class="cycle-arrows">▲</div>
-                    <div class="cycle-row">
-                        <div class="cycle-label p1">1 · Capacidad (base)</div>
-                        <div class="cycle-content">
-                            <span class="cycle-pill">Comunidad docente humanista</span>
-                            <span class="cycle-pill">Identidad y currículo</span>
-                            <span class="cycle-pill">Equipo de acompañamiento</span>
-                            <span class="cycle-pill">Red de convenios y ecosistema</span>
-                        </div>
+                    <div class="smap-nodes cols-2">
+                        <div class="smap-node">Sostener financieramente a la universidad mediante excedentes</div>
+                        <div class="smap-node">Reinvertir excedentes en becas, investigación e infraestructura</div>
                     </div>
                 </div>
-                <div class="loop-note">
-                    ↻ <strong>Ciclo de refuerzo:</strong> los excedentes financieros se reinvierten en la base organizacional, cerrando el círculo virtuoso.
+
+                <div class="smap-arrows">
+                    <div></div>
+                    <div class="smap-arrows-cols cols-2"><span>▲</span><span>▲</span></div>
+                </div>
+
+                <!-- Nivel 4: Estudiantes y sociedad -->
+                <div class="smap-band b-cli">
+                    <div class="smap-persp">
+                        <span class="p-num">Nivel 4 · Propuesta</span>
+                        <span class="p-name">Estudiantes y Sociedad</span>
+                    </div>
+                    <div class="smap-nodes cols-5">
+                        <div class="smap-node">Atributo humanista reconocido</div>
+                        <div class="smap-node">Estudiantes acompañados y retenidos</div>
+                        <div class="smap-node">Exigencia académica y prestigio</div>
+                        <div class="smap-node">Egresados con visión global</div>
+                        <div class="smap-node">Egresados que lideran y emprenden</div>
+                    </div>
+                </div>
+
+                <div class="smap-arrows">
+                    <div></div>
+                    <div class="smap-arrows-cols cols-5"><span>▲</span><span>▲</span><span>▲</span><span>▲</span><span>▲</span></div>
+                </div>
+
+                <!-- Nivel 3: Procesos internos -->
+                <div class="smap-band b-proc">
+                    <div class="smap-persp">
+                        <span class="p-num">Nivel 3 · Operación</span>
+                        <span class="p-name">Procesos Internos</span>
+                    </div>
+                    <div class="smap-nodes cols-5">
+                        <div class="smap-node"><div>Formación humanista e integral<em>28,57 % de la malla</em></div></div>
+                        <div class="smap-node"><div>Acompañamiento personalizado<em>≤ 21 alumnos/clase</em></div></div>
+                        <div class="smap-node"><div>Selección exigente de docentes<em>Perfil ético y posgrado</em></div></div>
+                        <div class="smap-node"><div>Ruta internacional<em>Movilidad + ACBSP</em></div></div>
+                        <div class="smap-node"><div>Aprendizaje práctico<em>Kaman, CEE, simuladores</em></div></div>
+                    </div>
+                </div>
+
+                <div class="smap-arrows">
+                    <div></div>
+                    <div class="smap-arrows-cols cols-5"><span>▲</span><span>▲</span><span>▲</span><span>▲</span><span>▲</span></div>
+                </div>
+
+                <!-- Nivel 2: Capacidad organizacional -->
+                <div class="smap-band b-cap">
+                    <div class="smap-persp">
+                        <span class="p-num">Nivel 2 · Base</span>
+                        <span class="p-name">Capacidad Organizacional</span>
+                    </div>
+                    <div class="smap-nodes cols-5">
+                        <div class="smap-node">Identidad y diseño curricular</div>
+                        <div class="smap-node">Comunidad docente humanista</div>
+                        <div class="smap-node">Equipo de acompañamiento</div>
+                        <div class="smap-node">Red de convenios + ACBSP</div>
+                        <div class="smap-node">Ecosistema de desarrollo profesional</div>
+                    </div>
+                </div>
+
+                <div class="smap-arrows">
+                    <div></div>
+                    <div class="smap-arrows-cols cols-2"><span>▲</span><span>▲</span></div>
+                </div>
+
+                <!-- Nivel 1 (Base): Finanzas habilitador -->
+                <div class="smap-band b-fin-base">
+                    <div class="smap-persp">
+                        <span class="p-num">Nivel 1 · Soporte</span>
+                        <span class="p-name">Finanzas (Base)</span>
+                    </div>
+                    <div class="smap-nodes cols-2">
+                        <div class="smap-node">Cubrir el costo con la cuota (sin depender de economía de escala)</div>
+                        <div class="smap-node">Priorizar inversión en plana docente y vínculos internacionales</div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Derecha: 5 KPIs del BSC -->
-            <div class="stagger" style="display:flex;flex-direction:column;gap:9px;">
-                <span class="pill terracotta" style="align-self:flex-start;margin-bottom:2px;">5 indicadores clave · BSC</span>
-                <div class="goal-row">
-                    <div class="g-num">1.ª opc.</div>
-                    <div class="g-label"><strong>Primera opción</strong> de negocios del sur al 2030</div>
-                </div>
-                <div class="goal-row">
-                    <div class="g-num">≥ 30 %</div>
-                    <div class="g-label">Postulantes que reconocen <strong>lo humanista</strong> como atributo principal</div>
-                </div>
-                <div class="goal-row">
-                    <div class="g-num">≤ 21</div>
-                    <div class="g-label"><strong>Alumnos máximo</strong> por clase</div>
-                </div>
-                <div class="goal-row">
-                    <div class="g-num">≥ 22 %</div>
-                    <div class="g-label"><strong>Docentes con doctorado</strong> (29 de 131 = 22,1 %)</div>
-                </div>
-                <div class="goal-row g-green">
-                    <div class="g-num">85 %</div>
-                    <div class="g-label"><strong>Retención anual</strong> de estudiantes</div>
-                </div>
+            <!-- Carril derecho: Ciclo de refuerzo -->
+            <div class="smap-loop" title="Los excedentes se reinvierten en capacidades organizacionales">
+                <span>↻ Ciclo de refuerzo · Reinversión</span>
             </div>
-        </div>
-
-        <div class="closing-phrase">
-            «La UCSP no necesita ganar por volumen ni por precio: su camino es ser la opción <em>humanista y exigente</em>, y las cifras muestran que además <em>crea valor económico</em>.»
         </div>
     </section>
+    <!-- 10 · BALANCED SCORECARD (BSC) -->
+    <section class="slide" data-title="Balanced Scorecard" data-presenter="3" data-speaker="Persona 3 (Min 14:15 – 15:00)" data-time="0,8 min" data-notes="8. BALANCED SCORECARD (BSC)
+&quot;Para asegurar que la estrategia se ejecute, el Balanced Scorecard asigna indicadores, metas al 2030 e iniciativas concretas a cada perspectiva.
+Destacan cuatro metas clave: tope de 21 alumnos por aula en procesos, al menos 22 % de docentes con doctorado en capacidad organizacional, retención mínima de 85 % y al menos 30 % de postulantes que reconozcan el atributo humanista en estudiantes, sosteniendo un EVA positivo de 0,50 % en la perspectiva financiera.&quot;">
+        <div class="presenter-tag p3">Persona 3 · 4/4</div>
+        <h3>09 · Balanced Scorecard (BSC) · Metas al 2030</h3>
+        <h2 class="reveal">Objetivos, indicadores, metas e iniciativas por perspectiva</h2>
+        <div class="rule"></div>
+
+        <div class="bsc-wrap stagger">
+            <table class="bsc-table">
+                <thead>
+                    <tr>
+                        <th style="width:14%;">Perspectiva</th>
+                        <th style="width:24%;">Objetivo estratégico</th>
+                        <th style="width:25%;">Indicador (KPI)</th>
+                        <th style="width:13%;text-align:center;">Meta 2030</th>
+                        <th style="width:24%;">Iniciativa estratégica</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- FINANZAS (APORTE) -->
+                    <tr class="grp-end">
+                        <td class="persp-cell persp-fin-top">Finanzas<br>(Aporte)</td>
+                        <td class="obj-cell">Sostener a la universidad y reinvertir excedentes</td>
+                        <td>Spread económico (EVA = ROIC − WACC) y excedente reinvertible</td>
+                        <td class="meta-cell"><span class="meta-badge dark">EVA ≥ 0,50 %</span></td>
+                        <td>Gestión presupuestal orientada a becas, investigación e infraestructura</td>
+                    </tr>
+
+                    <!-- ESTUDIANTES Y SOCIEDAD -->
+                    <tr>
+                        <td class="persp-cell persp-cli" rowspan="2">Estudiantes<br>y Sociedad</td>
+                        <td class="obj-cell">Posicionamiento del atributo humanista en postulantes</td>
+                        <td>% de postulantes que reconocen la formación humanista como diferenciador</td>
+                        <td class="meta-cell"><span class="meta-badge plum">≥ 30 %</span></td>
+                        <td>Comunicación diferenciada y encuestas de motivación a ingresantes</td>
+                    </tr>
+                    <tr class="grp-end">
+                        <td class="obj-cell">Retención y acompañamiento percibido por el estudiante</td>
+                        <td>Tasa de retención estudiantil de 1.º a 2.º año</td>
+                        <td class="meta-cell"><span class="meta-badge plum">≥ 85 %</span></td>
+                        <td>Seguimiento integral de inducción, tutoría y detección temprana</td>
+                    </tr>
+
+                    <!-- PROCESOS INTERNOS -->
+                    <tr>
+                        <td class="persp-cell persp-proc" rowspan="2">Procesos<br>Internos</td>
+                        <td class="obj-cell">Mantener acompañamiento cercano y personalizado</td>
+                        <td>Número máximo de estudiantes por aula / sección</td>
+                        <td class="meta-cell"><span class="meta-badge green">≤ 21 alumnos</span></td>
+                        <td>Política de control de aforo por sección y planificación académica</td>
+                    </tr>
+                    <tr class="grp-end">
+                        <td class="obj-cell">Garantizar formación humanista, práctica e internacional</td>
+                        <td>% de créditos humanistas y participación en Kaman, CEE, simuladores o movilidad</td>
+                        <td class="meta-cell"><span class="meta-badge green">28,57 % / ACBSP</span></td>
+                        <td>Consolidación de malla humanista, clases espejo y proyectos aplicados</td>
+                    </tr>
+
+                    <!-- CAPACIDAD ORGANIZACIONAL -->
+                    <tr>
+                        <td class="persp-cell persp-cap" rowspan="2">Capacidad<br>Organizacional</td>
+                        <td class="obj-cell">Fortalecer la plana docente con perfil humanista y doctoral</td>
+                        <td>% de docentes de la Escuela con grado de doctorado</td>
+                        <td class="meta-cell"><span class="meta-badge gold">≥ 22 %</span></td>
+                        <td>Programa de bonificación doctoral (16 TC + 13 TP) y selección exigente</td>
+                    </tr>
+                    <tr class="grp-end">
+                        <td class="obj-cell">Sostener red de convenios y equipo de acompañamiento</td>
+                        <td>Convenios internacionales activos y cobertura de tutoría docente</td>
+                        <td class="meta-cell"><span class="meta-badge gold">+80 convenios</span></td>
+                        <td>Renovación de alianzas marco y capacitación continua a tutores</td>
+                    </tr>
+
+                    <!-- FINANZAS (BASE) -->
+                    <tr>
+                        <td class="persp-cell persp-fin-base">Finanzas<br>(Base)</td>
+                        <td class="obj-cell">Cubrir costos con la cuota y financiar la diferenciación</td>
+                        <td>Ajuste de cuota en Administración frente al costo del bono doctoral</td>
+                        <td class="meta-cell"><span class="meta-badge">ROIC 11,64 %</span></td>
+                        <td>Incremento gradual (+3,53 %) que cubre S/ 65.414/año de bono y suma +S/ 480 mil</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>  
 
     <!-- 10 · ANEXO TÉCNICO (RESPALDO Q&A) -->
     <section class="slide" data-title="Anexo Q&A" data-presenter="3" data-speaker="Anexo · Respaldo Q&A" data-time="Preguntas" data-notes="RESPALDO PARA PREGUNTAS DEL JURADO (Actualizado con Excel)
